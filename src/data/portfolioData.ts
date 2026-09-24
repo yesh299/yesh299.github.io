@@ -104,9 +104,12 @@ export const projects = [
 ];
 
 export const experience = {
-  title: "Open to Internship Opportunities",
+  title: "Full Stack Developer Intern",
+  company: "Tekshapers Software Solutions Pvt. Ltd.",
+  duration: "03 August 2026 – 16 September 2026 · 45 days · Onsite",
+  image: "/intership 1.jpeg",
   content:
-    "Currently seeking internship opportunities in Frontend, Full Stack and AI-powered Web Development while continuously improving practical development skills.",
+    "Completed a 45-day onsite internship focused on full stack development. Worked on web application development, implementation, testing, and related software development tasks while building practical experience with professional development workflows.",
 };
 
 export const education = {
@@ -167,6 +170,18 @@ export const certificates = [
     image: "/Intership and Job prepration.jpg",
     description:
       "Resume building, interview prep, and professional workplace readiness.",
+  },
+  {
+    title: "Amity University Solve It Event",
+    image: "/amity certificate.jpeg",
+    description:
+      "Certificate of participation in the Solve It event organized by Amity Institute of Information Technology.",
+  },
+  {
+    title: "Skill India",
+    image: "/SKILL INDIA N.S.D.C CERTIFICATE.pdf",
+    description:
+      "Skill India and NSDC certificate recognizing professional learning and skill development.",
   },
 ];
 

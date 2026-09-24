@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { HiMenu, HiX } from "react-icons/hi";
+import { HiMenu, HiMoon, HiSun, HiX } from "react-icons/hi";
 import { personalInfo } from "../data/portfolioData";
 
 const navLinks = [
@@ -62,9 +62,13 @@ const Navbar = () => {
 
   const toggleTheme = () => {
     const nextIsDark = !isDark;
+    document.documentElement.classList.add("theme-transitioning");
     document.documentElement.classList.toggle("dark", nextIsDark);
     localStorage.setItem("theme", nextIsDark ? "dark" : "light");
     setIsDark(nextIsDark);
+    window.setTimeout(() => {
+      document.documentElement.classList.remove("theme-transitioning");
+    }, 700);
   };
 
   return (
@@ -120,16 +124,14 @@ const Navbar = () => {
             <button
               onClick={toggleTheme}
               className={`theme-toggle ${isDark ? "is-on" : ""}`}
+              aria-pressed={isDark}
               aria-label={
                 isDark ? "Switch to light mode" : "Switch to dark mode"
               }
               title={isDark ? "Switch to light mode" : "Switch to dark mode"}
             >
-              <span className="theme-toggle-track" aria-hidden="true">
-                <span className="theme-toggle-knob" />
-              </span>
-              <span className="theme-toggle-label">
-                {isDark ? "ON" : "OFF"}
+              <span className="theme-toggle-icon" aria-hidden="true">
+                {isDark ? <HiSun /> : <HiMoon />}
               </span>
             </button>
 

@@ -912,53 +912,31 @@ footer {
 
 .theme-toggle {
   display: inline-flex;
-  width: 4.5rem;
-  height: 2.5rem;
+  width: 2.7rem;
+  height: 2.7rem;
   align-items: center;
   justify-content: center;
-  gap: 0.4rem;
   border: 1px solid rgba(66, 39, 90, 0.14);
-  border-radius: 1.25rem;
+  border-radius: 0.85rem;
   color: #42275a;
   background: rgba(255, 255, 255, 0.7);
   cursor: pointer;
+  box-shadow: 0 6px 18px rgba(66, 39, 90, 0.1);
   transition: all 0.25s ease;
 }
 .theme-toggle:hover {
   border-color: #6366f1;
   transform: translateY(-1px);
+  box-shadow: 0 9px 22px rgba(99, 102, 241, 0.22);
 }
-.theme-toggle-track {
-  position: relative;
-  width: 2rem;
-  height: 1.1rem;
-  flex-shrink: 0;
-  border-radius: 999px;
-  background: #cbd5e1;
-  transition: background 0.25s ease;
+.theme-toggle-icon {
+  display: inline-flex;
+  font-size: 1.35rem;
+  line-height: 1;
+  transition: transform 0.35s ease;
 }
-.theme-toggle-knob {
-  position: absolute;
-  top: 0.15rem;
-  left: 0.15rem;
-  width: 0.8rem;
-  height: 0.8rem;
-  border-radius: 50%;
-  background: #ffffff;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25);
-  transition: transform 0.25s ease;
-}
-.theme-toggle.is-on .theme-toggle-track {
-  background: #6366f1;
-}
-.theme-toggle.is-on .theme-toggle-knob {
-  transform: translateX(0.9rem);
-}
-.theme-toggle-label {
-  min-width: 1.35rem;
-  font-size: 0.65rem;
-  font-weight: 800;
-  letter-spacing: 0.04em;
+.theme-toggle:hover .theme-toggle-icon {
+  transform: rotate(18deg) scale(1.08);
 }
 
 html.dark body {
@@ -983,8 +961,9 @@ html.dark .theme-toggle {
   background: rgba(255, 255, 255, 0.08);
   border-color: rgba(255, 255, 255, 0.16);
 }
-html.dark .theme-toggle-track {
-  background: #6366f1;
+html.dark .theme-toggle:hover {
+  border-color: #facc15;
+  box-shadow: 0 9px 22px rgba(250, 204, 21, 0.18);
 }
 html.dark .hero-title-line,
 html.dark .section-heading,
@@ -1016,6 +995,40 @@ html.dark footer {
 html.dark .hero-content .glass-card {
   background: rgba(26, 8, 39, 0.78);
   border-color: rgba(255, 255, 255, 0.12);
+}
+
+html.theme-transitioning::after {
+  position: fixed;
+  z-index: 10000;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+  background: radial-gradient(
+    circle at 50% 0%,
+    rgba(129, 140, 248, 0.28),
+    transparent 58%
+  );
+  animation: themeSweep 0.7s ease-out both;
+}
+
+@keyframes themeSweep {
+  0% {
+    opacity: 0;
+    transform: scale(0.82);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.theme-transitioning::after {
+    animation-duration: 0.01ms;
+  }
 }
 
 .animated-gradient {
@@ -1646,6 +1659,15 @@ html.dark .project-card .bg-gray-50 {
   margin-top: 0.75rem;
   font-weight: 700;
 }
+.certificate-preview {
+  border: 1px solid rgba(71, 85, 105, 0.24);
+  background: #eef1f6;
+  box-shadow: 0 10px 24px rgba(36, 19, 47, 0.12);
+}
+.certificate-preview-image {
+  border: 1px solid rgba(71, 85, 105, 0.18);
+  background: #ffffff;
+}
 .experience-status {
   display: inline-flex;
   padding: 0.3rem 0.65rem;
@@ -1658,7 +1680,7 @@ html.dark .project-card .bg-gray-50 {
   text-transform: uppercase;
 }
 .education-item {
-  min-height: 4.25rem;
+  min-height: 3.25rem;
 }
 .education-marker {
   min-height: 100%;
@@ -1667,19 +1689,44 @@ html.dark .project-card .bg-gray-50 {
   background: #6366f1;
   box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.12);
 }
+.education-dot-animated {
+  animation: educationDotPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes educationDotPulse {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 4px rgba(99, 102, 241, 0.14),
+      0 0 8px rgba(99, 102, 241, 0.45);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow:
+      0 0 0 7px rgba(99, 102, 241, 0.08),
+      0 0 20px rgba(129, 140, 248, 0.9);
+    transform: scale(1.18);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .education-dot-animated {
+    animation: none;
+  }
+}
 .education-line {
   background: rgba(99, 102, 241, 0.25);
 }
 .education-content {
   flex: 1;
-  padding-bottom: 0.75rem;
+  padding-bottom: 0.35rem;
 }
 .education-content h4 {
-  margin-bottom: 0.2rem;
-  font-size: 1rem;
+  margin-bottom: 0.15rem;
+  font-size: 0.95rem;
 }
 .education-content p {
-  margin-bottom: 0.55rem;
+  margin-bottom: 0;
 }
 .education-badge {
   display: inline-flex;
@@ -1691,6 +1738,14 @@ html.dark .journey-panel-heading {
 }
 html.dark .experience-highlight {
   background: rgba(99, 102, 241, 0.14);
+}
+html.dark .certificate-preview {
+  border-color: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+}
+html.dark .certificate-preview-image {
+  border-color: rgba(71, 85, 105, 0.18);
 }
 html.dark .education-badge {
   background: rgba(129, 140, 248, 0.2);

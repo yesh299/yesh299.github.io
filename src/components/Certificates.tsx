@@ -4,6 +4,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import { HiX, HiZoomIn } from "react-icons/hi";
 import { certificates } from "../data/portfolioData";
 
+const isPdf = (source: string) => source.toLowerCase().endsWith(".pdf");
+
 const Certificates = () => {
   const [selected, setSelected] = useState<{
     title: string;
@@ -46,11 +48,19 @@ const Certificates = () => {
             >
               {/* Certificate Image */}
               <div className="relative overflow-hidden bg-[#0a0f1e]">
-                <img
-                  src={cert.image}
-                  alt={cert.title}
-                  className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-500"
-                />
+                {isPdf(cert.image) ? (
+                  <iframe
+                    src={cert.image}
+                    title={`${cert.title} preview`}
+                    className="w-full h-48 pointer-events-none"
+                  />
+                ) : (
+                  <img
+                    src={cert.image}
+                    alt={cert.title}
+                    className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                )}
                 {/* Hover overlay */}
                 <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
                   <div className="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center">
@@ -110,6 +120,12 @@ const Certificates = () => {
                     <p className="p-6 text-center text-white">
                       Certificate image could not be loaded.
                     </p>
+                  ) : isPdf(selected.image) ? (
+                    <iframe
+                      src={selected.image}
+                      title={selected.title}
+                      className="h-[78vh] w-full rounded-xl border border-white/10 bg-white shadow-2xl"
+                    />
                   ) : (
                     <img
                       src={selected.image}
