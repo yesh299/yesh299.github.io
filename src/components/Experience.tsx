@@ -30,7 +30,7 @@ const Experience = () => {
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
             >
-              <div className="glass-card journey-panel p-6 md:p-8">
+              <div className="glass-card journey-panel experience-panel p-6 md:p-8">
                 <div className="journey-panel-heading flex items-center gap-4 mb-6">
                   <div className="journey-icon experience-icon w-12 h-12 rounded-xl flex items-center justify-center">
                     <HiBriefcase className="w-6 h-6 text-primary" />
@@ -43,8 +43,8 @@ const Experience = () => {
                   </div>
                 </div>
 
-                <div className="experience-highlight relative grid gap-6 pl-6 lg:grid-cols-[minmax(0,1fr)_minmax(20rem,0.9fr)] lg:items-center">
-                  <div>
+                <div className="experience-highlight relative grid gap-8 pl-6 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,0.8fr)] lg:items-center">
+                  <div className="experience-content">
                     <span className="experience-status">
                       Internship completed
                     </span>
@@ -54,7 +54,7 @@ const Experience = () => {
                     <p className="text-primary text-sm font-medium mb-2">
                       {experience.company}
                     </p>
-                    <p className="text-gray-500 text-xs mb-3">
+                    <p className="experience-duration text-gray-500 text-xs mb-3">
                       {experience.duration}
                     </p>
                     <p className="text-gray-400 text-sm leading-relaxed">
@@ -64,18 +64,18 @@ const Experience = () => {
                   <button
                     type="button"
                     onClick={() => setShowCertificate(true)}
-                    className="certificate-preview group relative block w-full overflow-hidden rounded-lg p-2 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                    className="certificate-preview experience-certificate-frame group relative block w-full overflow-hidden rounded-2xl p-2 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                     aria-label="View internship certificate full size"
                   >
                     <img
                       src={experience.image}
                       alt="Internship certificate from Tekshapers Software Solutions"
-                      className="certificate-preview-image h-64 w-full rounded-md object-contain"
+                      className="certificate-preview-image h-64 w-full rounded-xl object-contain"
                     />
                     <span className="absolute inset-0 flex items-center justify-center bg-black/45 opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
-                      <span className="flex items-center gap-2 rounded-full bg-black/70 px-4 py-2 text-sm font-semibold text-white">
+                      <span className="experience-certificate-action flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold">
                         <HiZoomIn aria-hidden="true" />
-                        View full size
+                        View certificate
                       </span>
                     </span>
                   </button>
@@ -106,7 +106,7 @@ const Experience = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
           >
-            <div className="glass-card journey-panel p-6 md:p-8">
+            <div className="glass-card journey-panel education-panel p-6 md:p-8">
               <div className="journey-panel-heading flex items-center gap-4 mb-6">
                 <div className="journey-icon education-icon w-12 h-12 rounded-xl flex items-center justify-center">
                   <HiAcademicCap className="w-6 h-6 text-secondary" />
@@ -117,7 +117,7 @@ const Experience = () => {
                 </div>
               </div>
 
-              <div className="grid gap-5 md:grid-cols-3 md:gap-6">
+              <div className="education-grid grid gap-5 md:grid-cols-3 md:gap-6">
                 {[
                   {
                     label: "10th Standard",
@@ -137,7 +137,9 @@ const Experience = () => {
                 ].map((item, i) => (
                   <div
                     key={i}
-                    className="education-item flex items-start gap-4"
+                    className={`education-item flex items-start gap-4 ${
+                      i === 2 ? "education-degree-card" : ""
+                    }`}
                   >
                     <div className="education-marker flex items-center pt-1">
                       <div
@@ -146,6 +148,9 @@ const Experience = () => {
                       />
                     </div>
                     <div className="education-content">
+                      <span className="education-index">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
                       <h4 className="text-sm font-semibold">{item.label}</h4>
                       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                         <p className="text-gray-400 text-xs">{item.sub}</p>

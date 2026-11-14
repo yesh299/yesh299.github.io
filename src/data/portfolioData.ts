@@ -49,7 +49,7 @@ export const skills = {
     { name: "GitHub", icon: "SiGithub", color: "#181717" },
     { name: "VS Code", icon: "SiVisualstudiocode", color: "#007ACC" },
     { name: "Postman", icon: "SiPostman", color: "#FF6C37" },
-    { name: "Vercel", icon: "SiVercel", color: "#FFFFFF" },
+    { name: "Vercel", icon: "SiVercel", color: "#111827" },
     { name: "Render", icon: "SiRender", color: "#46E3B7" },
   ],
   learning: [

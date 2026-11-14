@@ -12,7 +12,7 @@ const About = () => {
     { label: "BCA Student", value: "2nd Year", icon: HiAcademicCap },
     { label: "CGPA", value: "8.96", icon: HiAcademicCap },
     { label: "Location", value: personalInfo.location, icon: HiLocationMarker },
-    { label: "Projects", value: "7+", icon: HiCode },
+    { label: "Projects", value: "12+", icon: HiCode },
   ];
 
   return (
@@ -42,6 +42,7 @@ const About = () => {
             className="flex justify-center"
           >
             <div className="about-image-wrap relative">
+              <span className="about-image-badge">Full Stack Developer</span>
               <div className="about-image-frame w-72 h-72 md:w-96 md:h-96 rounded-2xl overflow-hidden border border-white/10 shadow-2xl shadow-primary/10">
                 <img
                   src="/profile picture.jpeg"
@@ -66,7 +67,7 @@ const About = () => {
             </p>
 
             {/* Stats Grid */}
-            <div className="grid grid-cols-2 gap-4 mb-8">
+            <div className="about-stats-grid mb-8">
               {stats.map((stat, index) => (
                 <motion.div
                   key={stat.label}
@@ -74,9 +75,11 @@ const About = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.4, delay: index * 0.1 }}
-                  className="glass-card p-4 text-center"
+                  className="about-stat-card p-3 text-center"
                 >
-                  <stat.icon className="w-6 h-6 text-primary mx-auto mb-2" />
+                  <div className="about-stat-icon">
+                    <stat.icon className="h-5 w-5 text-primary" />
+                  </div>
                   <p className="text-2xl font-bold gradient-text">
                     {stat.value}
                   </p>

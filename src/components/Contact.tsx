@@ -91,7 +91,7 @@ const Contact = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
           >
-            <div className="glass-card contact-info-card p-8">
+            <div className="glass-card contact-info-card contact-panel p-8">
               <h3 className="text-2xl font-semibold text-white mb-6">
                 Contact Information
               </h3>
@@ -103,7 +103,7 @@ const Contact = () => {
               <div className="space-y-6">
                 {contactInfo.map((item) => (
                   <div key={item.label} className="flex items-center gap-4">
-                    <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
+                    <div className="contact-info-icon flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-primary/10">
                       <item.icon className="w-5 h-5 text-primary" />
                     </div>
                     <div>
@@ -131,7 +131,7 @@ const Contact = () => {
                     href={socialLinks.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center text-gray-400 hover:text-white hover:bg-primary/20 transition-all"
+                    className="contact-social flex h-11 w-11 items-center justify-center rounded-xl bg-white/5 text-gray-400 transition-all hover:text-white hover:bg-primary/20"
                     whileHover={{ scale: 1.1 }}
                   >
                     <svg
@@ -146,7 +146,7 @@ const Contact = () => {
                     href={socialLinks.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center text-gray-400 hover:text-white hover:bg-primary/20 transition-all"
+                    className="contact-social flex h-11 w-11 items-center justify-center rounded-xl bg-white/5 text-gray-400 transition-all hover:text-white hover:bg-primary/20"
                     whileHover={{ scale: 1.1 }}
                   >
                     <svg
@@ -169,7 +169,7 @@ const Contact = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
           >
-            <form onSubmit={handleSubmit} className="glass-card p-8">
+            <form onSubmit={handleSubmit} className="glass-card contact-form-panel p-8">
               <h3 className="text-2xl font-semibold text-white mb-6">
                 Send a Message
               </h3>

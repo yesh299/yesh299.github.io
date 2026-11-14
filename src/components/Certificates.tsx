@@ -21,7 +21,7 @@ const Certificates = () => {
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
+          transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1] }}
         >
           <h2 className="section-heading">
             My <span className="gradient-text font-display">Certificates</span>
@@ -31,50 +31,57 @@ const Certificates = () => {
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="certificates-grid grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {certificates.map((cert, index) => (
             <motion.div
               key={cert.title}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: index * 0.08 }}
+              transition={{
+                duration: 0.62,
+                delay: index * 0.08,
+                ease: [0.22, 1, 0.36, 1],
+              }}
               whileHover={{ y: -6 }}
-              className="glass-card overflow-hidden group cursor-pointer"
+              className="certificate-card achievement-frame group cursor-pointer"
               onClick={() => {
                 setImageError(false);
                 setSelected(cert);
               }}
             >
               {/* Certificate Image */}
-              <div className="relative overflow-hidden bg-[#0a0f1e]">
+              <div className="certificate-media relative overflow-hidden">
+                <span className="certificate-number">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
                 {isPdf(cert.image) ? (
                   <iframe
                     src={cert.image}
                     title={`${cert.title} preview`}
-                    className="w-full h-48 pointer-events-none"
+                    className="certificate-image h-48 w-full pointer-events-none"
                   />
                 ) : (
                   <img
                     src={cert.image}
                     alt={cert.title}
-                    className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-500"
+                    className="certificate-image h-48 w-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                 )}
                 {/* Hover overlay */}
                 <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                  <div className="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center">
+                  <div className="certificate-zoom flex h-11 w-11 items-center justify-center rounded-full">
                     <HiZoomIn className="w-6 h-6 text-white" />
                   </div>
                 </div>
               </div>
 
               {/* Title + Description */}
-              <div className="p-4">
-                <h3 className="text-sm font-bold text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary group-hover:from-white group-hover:to-white transition-all text-center leading-snug">
+              <div className="certificate-card-body p-5">
+                <h3 className="text-sm font-bold leading-snug">
                   {cert.title}
                 </h3>
-                <p className="text-xs text-gray-500 group-hover:text-gray-300 transition-colors text-center mt-1.5 leading-relaxed">
+                <p className="mt-2 text-xs leading-relaxed">
                   {cert.description}
                 </p>
               </div>
@@ -103,7 +110,10 @@ const Certificates = () => {
                 initial={{ scale: 0.8, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
                 exit={{ scale: 0.8, opacity: 0 }}
-                transition={{ duration: 0.3 }}
+                transition={{
+                  duration: 0.38,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
                 onClick={(e) => e.stopPropagation()}
               >
                 {/* Close Button */}
@@ -115,25 +125,27 @@ const Certificates = () => {
                 </button>
 
                 {/* Certificate Image */}
-                <div className="flex min-h-32 w-full flex-1 items-center justify-center overflow-auto rounded-xl bg-black/30">
-                  {imageError ? (
-                    <p className="p-6 text-center text-white">
-                      Certificate image could not be loaded.
-                    </p>
-                  ) : isPdf(selected.image) ? (
-                    <iframe
-                      src={selected.image}
-                      title={selected.title}
-                      className="h-[78vh] w-full rounded-xl border border-white/10 bg-white shadow-2xl"
-                    />
-                  ) : (
-                    <img
-                      src={selected.image}
-                      alt={selected.title}
-                      className="certificate-modal-image h-auto max-h-[82vh] max-w-full rounded-xl border border-white/10 object-contain shadow-2xl"
-                      onError={() => setImageError(true)}
-                    />
-                  )}
+                <div className="certificate-viewer flex min-h-32 w-full flex-1 items-center justify-center overflow-auto rounded-xl bg-black/30">
+                  <div className="certificate-photo-frame">
+                    {imageError ? (
+                      <p className="p-6 text-center text-white">
+                        Certificate image could not be loaded.
+                      </p>
+                    ) : isPdf(selected.image) ? (
+                      <iframe
+                        src={selected.image}
+                        title={selected.title}
+                        className="certificate-modal-document"
+                      />
+                    ) : (
+                      <img
+                        src={selected.image}
+                        alt={selected.title}
+                        className="certificate-modal-image"
+                        onError={() => setImageError(true)}
+                      />
+                    )}
+                  </div>
                 </div>
 
                 {/* Title */}

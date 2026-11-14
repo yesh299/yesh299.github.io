@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { HiArrowUp } from "react-icons/hi";
+import { motion, AnimatePresence, MotionConfig } from "framer-motion";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import About from "./components/About";
@@ -11,11 +10,11 @@ import Certificates from "./components/Certificates";
 import Services from "./components/Services";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
+import Chatbot from "./components/Chatbot";
 import { useScrollProgress } from "./hooks/useScrollProgress";
 
 const App = () => {
   const [loading, setLoading] = useState(true);
-  const [showBackToTop, setShowBackToTop] = useState(false);
   const scrollProgress = useScrollProgress();
 
   useEffect(() => {
@@ -25,20 +24,15 @@ const App = () => {
     return () => clearTimeout(timer);
   }, []);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setShowBackToTop(window.scrollY > 500);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
   return (
-    <>
+    <MotionConfig
+      transition={{
+        duration: 0.65,
+        ease: [0.22, 1, 0.36, 1],
+      }}
+      reducedMotion="user"
+    >
+      <>
       {/* Loading Screen */}
       <AnimatePresence>
         {loading && (
@@ -97,17 +91,10 @@ const App = () => {
         <Footer />
       </div>
 
-      {/* Back to Top Button */}
-      <motion.button
-        className={`back-to-top ${showBackToTop ? "visible" : ""}`}
-        onClick={scrollToTop}
-        whileHover={{ scale: 1.1 }}
-        whileTap={{ scale: 0.9 }}
-        aria-label="Back to top"
-      >
-        <HiArrowUp />
-      </motion.button>
-    </>
+        <Chatbot />
+
+      </>
+    </MotionConfig>
   );
 };
 

@@ -82,7 +82,7 @@ const Hero = () => {
             className="relative top-4 flex-shrink-0 md:top-6"
             variants={itemVariants}
           >
-            <div className="relative w-32 h-32 md:w-40 md:h-40 rounded-full overflow-hidden border-8 border-white shadow-xl shadow-primary/10">
+            <div className="hero-profile-frame relative w-32 h-32 md:w-40 md:h-40 rounded-full overflow-hidden border-8 border-white shadow-xl shadow-primary/10">
               <img
                 src="/profile picture.jpeg"
                 alt="Yesh Thakur"

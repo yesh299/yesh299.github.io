@@ -33,7 +33,7 @@ const Services = () => {
           <p className="section-subtitle">What I can do for you</p>
         </motion.div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="services-grid grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((service, index) => {
             const Icon = iconMap[service.icon];
             return (
@@ -44,9 +44,16 @@ const Services = () => {
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: index * 0.1 }}
                 whileHover={{ y: -8 }}
-                className="glass-card service-card p-6 md:p-8 group"
+                className="glass-card service-card p-6 md:p-7 group"
               >
-                <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-primary/10 to-secondary/10 flex items-center justify-center mb-5 group-hover:from-primary/20 group-hover:to-secondary/20 transition-all">
+                <div className="service-card-topline" />
+                <div className="service-card-meta">
+                  <span className="service-number">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span className="service-label">What I do</span>
+                </div>
+                <div className="service-icon w-14 h-14 rounded-2xl bg-gradient-to-br from-primary/10 to-secondary/10 flex items-center justify-center mb-5 group-hover:from-primary/20 group-hover:to-secondary/20 transition-all">
                   {Icon && <Icon className="w-7 h-7 text-primary" />}
                 </div>
                 <h3 className="text-lg font-semibold text-white mb-3 group-hover:gradient-text transition-all">
@@ -56,7 +63,7 @@ const Services = () => {
                   {service.description}
                 </p>
                 <span className="service-arrow" aria-hidden="true">
-                  ↗
+                  <span>Explore</span> ↗
                 </span>
               </motion.div>
             );

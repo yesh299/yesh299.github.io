@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { HiMenu, HiMoon, HiSun, HiX } from "react-icons/hi";
+import { HiMenu, HiX } from "react-icons/hi";
 import { personalInfo } from "../data/portfolioData";
 
 const navLinks = [
@@ -16,19 +16,6 @@ const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeLink, setActiveLink] = useState("#home");
-  const [isDark, setIsDark] = useState(false);
-
-  useEffect(() => {
-    const savedTheme = localStorage.getItem("theme");
-    const prefersDark = window.matchMedia(
-      "(prefers-color-scheme: dark)",
-    ).matches;
-    const darkMode = savedTheme ? savedTheme === "dark" : prefersDark;
-
-    document.documentElement.classList.toggle("dark", darkMode);
-    setIsDark(darkMode);
-  }, []);
-
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 50);
@@ -58,17 +45,6 @@ const Navbar = () => {
         element.scrollIntoView({ behavior: "smooth" });
       }
     }, 300);
-  };
-
-  const toggleTheme = () => {
-    const nextIsDark = !isDark;
-    document.documentElement.classList.add("theme-transitioning");
-    document.documentElement.classList.toggle("dark", nextIsDark);
-    localStorage.setItem("theme", nextIsDark ? "dark" : "light");
-    setIsDark(nextIsDark);
-    window.setTimeout(() => {
-      document.documentElement.classList.remove("theme-transitioning");
-    }, 700);
   };
 
   return (
@@ -121,20 +97,6 @@ const Navbar = () => {
           </div>
 
           <div className="flex items-center gap-2">
-            <button
-              onClick={toggleTheme}
-              className={`theme-toggle ${isDark ? "is-on" : ""}`}
-              aria-pressed={isDark}
-              aria-label={
-                isDark ? "Switch to light mode" : "Switch to dark mode"
-              }
-              title={isDark ? "Switch to light mode" : "Switch to dark mode"}
-            >
-              <span className="theme-toggle-icon" aria-hidden="true">
-                {isDark ? <HiSun /> : <HiMoon />}
-              </span>
-            </button>
-
             {/* Mobile Menu Button */}
             <button
               onClick={() => setIsOpen(!isOpen)}

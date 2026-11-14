@@ -18,7 +18,7 @@ const ProjectCard = ({
       viewport={{ once: true }}
       transition={{ duration: 0.5, delay: index * 0.1 }}
       whileHover={{ y: -8 }}
-      className="glass-card project-card work-card group"
+      className="project-card work-card group"
     >
       <div className="work-card-media relative overflow-hidden bg-[#0a0f1e]">
         <span className="project-number">0{index + 1}</span>
@@ -38,7 +38,11 @@ const ProjectCard = ({
             </div>
           </div>
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+        <div className="project-image-overlay absolute inset-0 flex items-end bg-gradient-to-t from-indigo-950/75 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+          <span className="mb-4 ml-4 rounded-full border border-white/30 bg-white/15 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-white backdrop-blur-sm">
+            View project
+          </span>
+        </div>
       </div>
 
       <div className="work-card-body p-5">
@@ -54,7 +58,7 @@ const ProjectCard = ({
           {project.techStack.map((tech) => (
             <span
               key={tech}
-              className="rounded-full border border-gray-200 bg-gray-50 px-3 py-1 text-xs font-medium text-gray-700"
+              className="project-tech rounded-full border border-gray-200 bg-gray-50 px-3 py-1 text-xs font-medium text-gray-700"
             >
               {tech}
             </span>
@@ -66,7 +70,7 @@ const ProjectCard = ({
             href={project.liveUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center rounded-lg bg-indigo-500 px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-indigo-600 focus:outline-none focus:ring-4 focus:ring-indigo-300"
+            className="project-live-link inline-flex items-center rounded-lg bg-indigo-500 px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-indigo-600 focus:outline-none focus:ring-4 focus:ring-indigo-300"
           >
             Live Demo
             <HiExternalLink className="ml-2 h-4 w-4" />
@@ -75,7 +79,7 @@ const ProjectCard = ({
             href={project.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center rounded-lg border border-gray-200 px-3 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-100 focus:outline-none focus:ring-4 focus:ring-gray-200"
+            className="project-github-link inline-flex items-center rounded-lg border border-gray-200 px-3 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-100 focus:outline-none focus:ring-4 focus:ring-gray-200"
           >
             <HiCode className="mr-2 h-4 w-4" />
             GitHub
