@@ -25,7 +25,7 @@ type ProjectPreview = {
   title: string;
   description: string;
   liveUrl: string;
-  githubUrl: string;
+  githubUrl?: string | null;
 };
 
 type Message = {
@@ -175,7 +175,7 @@ const getResponse = (question: string): Omit<Message, "id" | "role"> => {
     normalized.includes("portfolio")
   ) {
     return {
-      text: "Here are Yesh’s featured projects. Open a live demo or the GitHub profile from each project card.",
+      text: "Here are Yesh’s featured projects. Open a live demo or an available GitHub profile link.",
       projectPreviews: projects.map((project) => ({
         title: project.title,
         description: project.description,
@@ -340,18 +340,18 @@ const Chatbot = () => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
             transition={{ duration: 0.2 }}
-            className="chatbot-shell mb-3 flex h-[min(520px,calc(100svh-7rem))] w-full flex-col overflow-hidden rounded-[1.35rem] border border-white/15 bg-[#10172b]/95 shadow-2xl shadow-indigo-950/50 backdrop-blur-xl sm:h-[470px] sm:w-[340px]"
+            className="chatbot-shell mb-3 flex h-[min(520px,calc(100svh-7rem))] w-full flex-col overflow-hidden rounded-[1.35rem] border border-rose-100 bg-white/95 shadow-2xl shadow-red-950/20 backdrop-blur-xl sm:h-[470px] sm:w-[340px]"
             aria-label="Portfolio assistant"
           >
-            <header className="chatbot-header flex items-center justify-between border-b border-white/10 bg-gradient-to-r from-indigo-500/25 via-purple-500/15 to-cyan-400/10 px-4 py-3">
+            <header className="chatbot-header flex items-center justify-between border-b border-white/10 bg-gradient-to-r from-rose-500/25 via-red-500/15 to-orange-400/10 px-4 py-3">
               <div className="flex items-center gap-3">
-                <div className="chatbot-brand-icon relative flex h-9 w-9 items-center justify-center rounded-full bg-white text-indigo-600 shadow-md">
+                <div className="chatbot-brand-icon relative flex h-9 w-9 items-center justify-center rounded-full bg-white text-rose-700 shadow-md">
                   <MdSmartToy className="h-5 w-5" />
                   <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-[#151b30] bg-emerald-400" />
                 </div>
                 <div>
                   <h2 className="text-sm font-bold tracking-tight text-white">Yesh’s Assistant</h2>
-                  <p className="hidden text-[10px] text-indigo-200/80 min-[360px]:block">
+                  <p className="hidden text-[10px] text-rose-700/80 min-[360px]:block">
                     Ask me anything about Yesh
                   </p>
                 </div>
@@ -360,7 +360,7 @@ const Chatbot = () => {
                 <button
                   type="button"
                   onClick={resetChat}
-                  className="rounded-lg p-2 text-gray-400 transition-colors hover:bg-white/10 hover:text-white"
+                  className="rounded-lg p-2 text-white/80 transition-colors hover:bg-white/15 hover:text-white"
                   aria-label="Reset chat"
                   title="Reset chat"
                 >
@@ -369,7 +369,7 @@ const Chatbot = () => {
                 <button
                   type="button"
                   onClick={closeChat}
-                  className="rounded-lg p-2 text-gray-400 transition-colors hover:bg-white/10 hover:text-white"
+                  className="rounded-lg p-2 text-white/80 transition-colors hover:bg-white/15 hover:text-white"
                   aria-label="Close chat"
                 >
                   <HiX className="h-5 w-5" />
@@ -386,7 +386,7 @@ const Chatbot = () => {
                   }`}
                 >
                   {message.role === "assistant" && (
-                    <div                     className="chatbot-assistant-icon flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-indigo-500/20 text-indigo-300">
+                    <div                     className="chatbot-assistant-icon flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-rose-500/15 text-rose-600">
                       <MdSmartToy className="h-3.5 w-3.5" />
                     </div>
                   )}
@@ -395,7 +395,7 @@ const Chatbot = () => {
                       message.role === "user" ? "chatbot-user-message" : "chatbot-assistant-message"
                     } max-w-[92%] rounded-2xl px-3 py-2.5 text-sm leading-relaxed sm:max-w-[82%] sm:px-3.5 ${
                       message.role === "user"
-                        ? "rounded-br-md bg-gradient-to-r from-primary to-secondary text-white shadow-md shadow-indigo-950/20"
+                        ? "rounded-br-md bg-gradient-to-r from-red-500 to-rose-700 text-white shadow-md shadow-red-950/20"
                         : "rounded-bl-md border border-white/5 bg-white/[0.07] text-gray-200"
                     }`}
                   >
@@ -417,19 +417,21 @@ const Chatbot = () => {
                                 target="_blank"
                                 rel="noreferrer"
                                 onClick={closeChat}
-                                className="rounded-full bg-indigo-500/80 px-2.5 py-1 text-[10px] font-semibold text-white hover:bg-indigo-500"
+                                className="rounded-full bg-red-600/90 px-2.5 py-1 text-[10px] font-semibold text-white hover:bg-red-700"
                               >
                                 Live demo
                               </a>
-                              <a
-                                href={project.githubUrl}
-                                target="_blank"
-                                rel="noreferrer"
-                                onClick={closeChat}
-                                className="rounded-full border border-white/15 px-2.5 py-1 text-[10px] font-semibold text-gray-200 hover:bg-white/10"
-                              >
-                                GitHub
-                              </a>
+                              {project.githubUrl && (
+                                <a
+                                  href={project.githubUrl}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  onClick={closeChat}
+                                  className="rounded-full border border-white/15 px-2.5 py-1 text-[10px] font-semibold text-gray-200 hover:bg-white/10"
+                                >
+                                  GitHub
+                                </a>
+                              )}
                             </div>
                           </article>
                         ))}
@@ -442,7 +444,7 @@ const Chatbot = () => {
                             key={link.label}
                             href={link.url}
                             onClick={closeChat}
-                            className="rounded-full border border-indigo-300/25 bg-indigo-400/10 px-2.5 py-1.5 text-[10px] font-semibold text-indigo-200 hover:bg-indigo-400/20"
+                            className="rounded-full border border-rose-300/50 bg-rose-50 px-2.5 py-1.5 text-[10px] font-semibold text-rose-800 hover:bg-rose-100"
                           >
                             {link.label}
                           </a>
@@ -460,7 +462,7 @@ const Chatbot = () => {
                               closeChat();
                               setSelectedCertificate(link);
                             }}
-                            className="truncate rounded-lg border border-white/10 bg-black/15 px-2.5 py-2 text-[10px] text-indigo-200 hover:bg-white/10"
+                            className="truncate rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-2 text-[10px] text-rose-800 hover:bg-rose-100"
                           >
                             View {link.label}
                           </a>
@@ -478,13 +480,13 @@ const Chatbot = () => {
               <div ref={messagesEndRef} />
             </div>
 
-            <div className="flex max-h-24 flex-wrap gap-1.5 overflow-y-auto px-3.5 pb-3">
+            <div className="chatbot-quick-questions flex max-h-24 flex-wrap gap-1.5 overflow-y-auto px-3.5 pb-3">
               {quickQuestions.map((question) => (
                 <button
                   key={question}
                   type="button"
                   onClick={() => sendMessage(question)}
-                  className="chatbot-question rounded-full border border-indigo-300/20 bg-indigo-400/10 px-2.5 py-1.5 text-[11px] text-indigo-200 transition-colors hover:border-indigo-300/40 hover:bg-indigo-400/20"
+                  className="chatbot-question rounded-full border border-rose-200 bg-rose-50 px-2.5 py-1.5 text-[11px] text-rose-800 transition-colors hover:border-rose-300 hover:bg-rose-100"
                 >
                   {question}
                 </button>
@@ -493,19 +495,19 @@ const Chatbot = () => {
 
             <form
               onSubmit={handleSubmit}
-              className="flex gap-2 border-t border-white/10 p-3"
+              className="chatbot-form flex gap-2 border-t border-white/10 p-3"
             >
               <input
                 value={input}
                 onChange={(event) => setInput(event.target.value)}
                 placeholder="Ask about Yesh..."
                 aria-label="Message the portfolio assistant"
-                className="chatbot-input min-w-0 flex-1 rounded-xl border border-white/10 bg-white/5 px-3 py-2.5 text-base outline-none placeholder:text-gray-500 focus:border-indigo-400/60 sm:text-sm"
+                className="chatbot-input min-w-0 flex-1 rounded-xl border border-white/10 bg-white/5 px-3 py-2.5 text-base outline-none placeholder:text-gray-500 focus:border-rose-400 sm:text-sm"
               />
               <button
                 type="submit"
                 disabled={!input.trim()}
-                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-r from-primary to-secondary text-white transition-transform hover:scale-105 disabled:cursor-not-allowed disabled:opacity-40"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-r from-red-500 to-rose-700 text-white transition-transform hover:scale-105 disabled:cursor-not-allowed disabled:opacity-40"
                 aria-label="Send message"
               >
                 <HiPaperAirplane className="h-4 w-4" />
@@ -565,12 +567,12 @@ const Chatbot = () => {
             initial={{ opacity: 0, y: 8, scale: 0.9 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.9 }}
-            className="chatbot-greeting absolute bottom-[calc(100%+0.75rem)] right-0 w-[min(250px,calc(100vw-2rem))] rounded-2xl border border-indigo-200/50 bg-white px-4 py-3 text-sm font-semibold text-indigo-950 shadow-xl shadow-indigo-950/20"
+            className="chatbot-greeting absolute bottom-[calc(100%+0.75rem)] right-0 w-[min(250px,calc(100vw-2rem))] rounded-2xl border border-rose-200 bg-white px-4 py-3 text-sm font-semibold text-rose-950 shadow-xl shadow-red-950/20"
             role="status"
           >
-            <span className="absolute -bottom-2 right-5 h-4 w-4 rotate-45 border-b border-r border-indigo-200/50 bg-white" />
+            <span className="absolute -bottom-2 right-5 h-4 w-4 rotate-45 border-b border-r border-rose-200 bg-white" />
             <div className="relative flex items-center gap-2">
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-indigo-600">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-rose-100 text-rose-700">
                 <MdSmartToy className="h-4 w-4" />
               </span>
               <span>
@@ -588,7 +590,7 @@ const Chatbot = () => {
         onClick={() => (isOpen ? closeChat() : setIsOpen(true))}
         whileHover={{ scale: 1.06 }}
         whileTap={{ scale: 0.94 }}
-        className="chatbot-launcher relative ml-auto flex h-14 w-14 items-center justify-center rounded-full border border-indigo-100 bg-white text-indigo-600 shadow-lg shadow-indigo-200/60"
+        className="chatbot-launcher relative ml-auto flex h-14 w-14 items-center justify-center rounded-full border border-rose-300 bg-gradient-to-br from-red-500 to-rose-700 text-white shadow-lg shadow-red-300/60"
         aria-label={isOpen ? "Close portfolio assistant" : "Open portfolio assistant"}
       >
         <MdSmartToy className="chatbot-launcher-icon h-7 w-7" />

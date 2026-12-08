@@ -7,6 +7,8 @@ import deliveryProjectCertificate from "../assets/certificate-delivery-project.w
 import fullStackAiCertificate from "../assets/certificate-fullstack-ai.webp";
 import jobPreparationCertificate from "../assets/certificate-job-preparation.webp";
 import nextGenCertificate from "../assets/certificate-next-gen.webp";
+import aiThumbnailGeneratorImage from "../assets/project-ai-thumbnail-generator.jpg";
+import luckyHideoutCafeImage from "../assets/project-lucky-hideout-cafe.jpg";
 import foodDeliveryImage from "../assets/project-food-delivery.webp";
 import passwordGeneratorImage from "../assets/project-password-generator.webp";
 import qrGeneratorImage from "../assets/project-qr-generator.webp";
@@ -73,6 +75,30 @@ export const skills = {
 };
 
 export const projects = [
+  {
+    id: 6,
+    title: "Lucky Hideout Cafe",
+    description:
+      "A cafe website showcasing premium coffee, delicious food, and a cozy atmosphere.",
+    techStack: ["React", "Tailwind CSS", "JavaScript"],
+    liveUrl: "https://cafe-hideout-five.vercel.app/",
+    githubUrl: null,
+    image: luckyHideoutCafeImage,
+    imageWidth: 1365,
+    imageHeight: 768,
+  },
+  {
+    id: 5,
+    title: "AI Thumbnail Generator",
+    description:
+      "Create eye-catching video thumbnails in seconds with this AI-powered thumbnail generator.",
+    techStack: ["React", "Tailwind CSS", "JavaScript"],
+    liveUrl: "https://ai-thumbnail-generator-chi.vercel.app/",
+    githubUrl: null,
+    image: aiThumbnailGeneratorImage,
+    imageWidth: 1365,
+    imageHeight: 768,
+  },
   {
     id: 1,
     title: "Food Delivery App",

@@ -1530,8 +1530,8 @@ textarea::placeholder {
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
   background-color: rgba(255, 255, 255, 0.08) !important;
-  border-color: rgba(165, 180, 252, 0.35) !important;
-  caret-color: #ffffff !important;
+  border-color: rgba(251, 113, 133, 0.45) !important;
+  caret-color: #be123c !important;
 }
 
 .chatbot-input::placeholder {
@@ -1559,22 +1559,22 @@ textarea::placeholder {
 }
 
 html:not(.dark) .chatbot-shell {
-  background: #ffffff !important;
-  border-color: rgba(79, 70, 229, 0.2) !important;
+  background: linear-gradient(145deg, #fff1f2, #fff7f7 52%, #ffe4e6) !important;
+  border-color: rgba(225, 29, 72, 0.28) !important;
   color: #1f2937 !important;
 }
 
 html:not(.dark) .chatbot-shell .chatbot-header {
-  background: linear-gradient(135deg, #eef2ff, #f5f3ff 55%, #ecfeff) !important;
-  border-color: rgba(79, 70, 229, 0.14) !important;
+  background: linear-gradient(120deg, #be123c, #e11d48 58%, #f97316) !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
 }
 
 html:not(.dark) .chatbot-shell .chatbot-header h2 {
-  color: #1e1b4b !important;
+  color: #ffffff !important;
 }
 
 html:not(.dark) .chatbot-shell .chatbot-header p {
-  color: #4f46e5 !important;
+  color: rgba(255, 255, 255, 0.86) !important;
 }
 
 .portfolio-footer {
@@ -1786,20 +1786,20 @@ html:not(.dark) .chatbot-shell .chatbot-header p {
 }
 
 html:not(.dark) .chatbot-shell .chatbot-assistant-message {
-  color: #263248 !important;
-  background: #f1f5f9 !important;
-  border-color: #e2e8f0 !important;
+  color: #3f2a2a !important;
+  background: #fff1f2 !important;
+  border-color: #ffe4e6 !important;
 }
 
 html:not(.dark) .chatbot-shell .chatbot-question {
-  color: #4338ca !important;
-  background: #eef2ff !important;
-  border-color: #c7d2fe !important;
+  color: #9f1239 !important;
+  background: #fff1f2 !important;
+  border-color: #fecdd3 !important;
 }
 
 html:not(.dark) .chatbot-shell .chatbot-assistant-icon {
-  color: #4f46e5 !important;
-  background: #e0e7ff !important;
+  color: #be123c !important;
+  background: #ffe4e6 !important;
 }
 
 html:not(.dark) .chatbot-online-dot {
@@ -1807,61 +1807,61 @@ html:not(.dark) .chatbot-online-dot {
 }
 
 html:not(.dark) .chatbot-brand-icon {
-  color: #4f46e5 !important;
-  background: linear-gradient(135deg, #ffffff, #e0e7ff) !important;
-  border: 1px solid #c7d2fe;
-  box-shadow: 0 8px 18px rgba(79, 70, 229, 0.18) !important;
+  color: #be123c !important;
+  background: linear-gradient(135deg, #ffffff, #ffe4e6) !important;
+  border: 1px solid #fecdd3;
+  box-shadow: 0 8px 18px rgba(190, 18, 60, 0.18) !important;
 }
 
 html:not(.dark) .chatbot-launcher-icon {
-  color: #3730a3 !important;
+  color: #ffffff !important;
 }
 
 /* The chatbot stays in the site's white theme even if an old dark preference
    remains in local storage. */
 .chatbot-shell {
-  background: #ffffff !important;
-  border-color: #e0e7ff !important;
+  background: linear-gradient(145deg, #fff1f2, #fff7f7 52%, #ffe4e6) !important;
+  border-color: #fecdd3 !important;
   color: #1f2937 !important;
-  box-shadow: 0 24px 60px rgba(49, 46, 129, 0.18) !important;
+  box-shadow: 0 24px 60px rgba(127, 29, 29, 0.18) !important;
 }
 
 .chatbot-shell .chatbot-header {
-  background: linear-gradient(135deg, #eef2ff 0%, #faf5ff 58%, #ecfeff 100%) !important;
-  border-color: #e0e7ff !important;
+  background: linear-gradient(120deg, #be123c, #e11d48 58%, #f97316) !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
 }
 
 .chatbot-shell .chatbot-header h2 {
-  color: #1e1b4b !important;
+  color: #ffffff !important;
 }
 
 .chatbot-shell .chatbot-header p {
-  color: #6366f1 !important;
+  color: rgba(255, 255, 255, 0.86) !important;
 }
 
 .chatbot-shell .chatbot-body {
-  background: linear-gradient(180deg, #ffffff 0%, #f8faff 100%) !important;
+  background: linear-gradient(180deg, #fff8f8 0%, #fff1f2 54%, #ffe4e6 100%) !important;
 }
 
 .chatbot-shell .chatbot-assistant-message {
-  background: #f1f5f9 !important;
-  border-color: #e2e8f0 !important;
-  color: #263248 !important;
+  background: #fff1f2 !important;
+  border-color: #ffe4e6 !important;
+  color: #3f2a2a !important;
 }
 
 .chatbot-shell .chatbot-user-message {
-  background: linear-gradient(135deg, #6366f1, #7c3aed) !important;
+  background: linear-gradient(135deg, #ef4444, #be123c) !important;
   color: #ffffff !important;
 }
 
 .chatbot-shell .chatbot-project-card {
-  background: #ffffff !important;
-  border-color: #e2e8f0 !important;
-  box-shadow: 0 4px 12px rgba(30, 41, 59, 0.06);
+  background: #fffafa !important;
+  border-color: #fecdd3 !important;
+  box-shadow: 0 4px 12px rgba(127, 29, 29, 0.08);
 }
 
 .chatbot-shell .chatbot-project-card h3 {
-  color: #312e81 !important;
+  color: #7f1d1d !important;
 }
 
 .chatbot-shell .chatbot-project-description {
@@ -1870,11 +1870,11 @@ html:not(.dark) .chatbot-launcher-icon {
 
 .chatbot-shell .chatbot-input,
 .chatbot-shell .chatbot-input:focus {
-  background: #f8fafc !important;
+  background: #ffffff !important;
   color: #1e293b !important;
   -webkit-text-fill-color: #1e293b !important;
-  border-color: #c7d2fe !important;
-  caret-color: #4f46e5 !important;
+  border-color: #fecdd3 !important;
+  caret-color: #be123c !important;
 }
 
 .chatbot-shell .chatbot-input::placeholder {
@@ -1883,25 +1883,34 @@ html:not(.dark) .chatbot-launcher-icon {
 }
 
 .chatbot-shell .chatbot-assistant-icon {
-  background: #e0e7ff !important;
-  color: #4f46e5 !important;
+  background: #ffe4e6 !important;
+  color: #be123c !important;
 }
 
 .chatbot-shell .rounded-lg.p-2 {
-  color: #64748b !important;
+  color: rgba(255, 255, 255, 0.84) !important;
 }
 
 .chatbot-shell .rounded-lg.p-2:hover {
-  background: #e0e7ff !important;
-  color: #4338ca !important;
+  background: #ffe4e6 !important;
+  color: #9f1239 !important;
 }
 
 .chatbot-shell .border-t {
-  border-color: #e2e8f0 !important;
+  border-color: #ffe4e6 !important;
+}
+
+.chatbot-shell .chatbot-quick-questions,
+.chatbot-shell .chatbot-form {
+  background: rgba(255, 228, 230, 0.72) !important;
+}
+
+.chatbot-shell .chatbot-form {
+  border-color: #fecdd3 !important;
 }
 
 .chatbot-launcher-icon {
-  color: #4f46e5 !important;
+  color: #ffffff !important;
 }
 
 .chatbot-launcher {
@@ -1911,28 +1920,28 @@ html:not(.dark) .chatbot-launcher-icon {
 }
 
 .chatbot-launcher:hover {
-  border-color: #a5b4fc !important;
-  box-shadow: 0 12px 26px rgba(79, 70, 229, 0.25) !important;
+  border-color: #fda4af !important;
+  box-shadow: 0 12px 26px rgba(190, 18, 60, 0.3) !important;
 }
 
 .chatbot-brand-icon {
-  border: 1px solid #c7d2fe;
+  border: 1px solid #fecdd3;
 }
 
 html:not(.dark) .chatbot-brand-icon {
-  background: #ffffff !important;
-  color: #4f46e5 !important;
-  border-color: #c7d2fe;
+  background: linear-gradient(135deg, #ffffff, #ffe4e6) !important;
+  color: #be123c !important;
+  border-color: #fecdd3;
 }
 
 html:not(.dark) .chatbot-launcher {
-  background: #ffffff !important;
-  color: #4f46e5 !important;
-  border-color: #c7d2fe !important;
+  background: linear-gradient(135deg, #ef4444, #be123c) !important;
+  color: #ffffff !important;
+  border-color: #fda4af !important;
 }
 
 html:not(.dark) .chatbot-launcher-icon {
-  color: #4f46e5 !important;
+  color: #ffffff !important;
 }
 
 .skills-dashboard {
@@ -3336,7 +3345,7 @@ html.dark .work-card .project-category {
   border-color: rgba(66, 39, 90, 0.16) !important;
 }
 #home {
-  background: #ffffff !important;
+  background: transparent !important;
 }
 #home .glow-circle {
   display: none;
@@ -3506,7 +3515,7 @@ html:not(.dark) .glass-card:hover {
 #contact {
   position: relative;
   z-index: 1;
-  background: #ffffff !important;
+  background: transparent !important;
 }
 #contact > div {
   position: relative;
@@ -3959,23 +3968,23 @@ html.dark #contact textarea {
 /* Final white-theme background treatment */
 body {
   background:
-    radial-gradient(circle at 8% 8%, rgba(224, 231, 255, 0.72), transparent 25rem),
-    radial-gradient(circle at 92% 18%, rgba(236, 233, 255, 0.65), transparent 23rem),
-    radial-gradient(circle at 50% 90%, rgba(207, 250, 254, 0.42), transparent 28rem),
-    #ffffff !important;
+    radial-gradient(ellipse at 8% 8%, rgba(251, 113, 133, 0.24), transparent 28rem),
+    radial-gradient(ellipse at 92% 17%, rgba(244, 114, 182, 0.18), transparent 26rem),
+    radial-gradient(ellipse at 76% 82%, rgba(251, 146, 60, 0.14), transparent 32rem),
+    linear-gradient(135deg, #fff8f8 0%, #ffffff 46%, #fff1f2 100%) !important;
 }
 
 .animated-gradient {
   display: block !important;
-  background: linear-gradient(135deg, rgba(248, 250, 252, 0.86), rgba(238, 242, 255, 0.72) 48%, rgba(255, 255, 255, 0.9)) !important;
-  opacity: 0.78;
+  background: linear-gradient(135deg, rgba(255, 241, 242, 0.55), rgba(255, 247, 237, 0.42) 48%, rgba(255, 255, 255, 0.58)) !important;
+  opacity: 0.82;
 }
 
 .animated-gradient::before {
   display: block !important;
   background-image:
-    linear-gradient(rgba(99, 102, 241, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(99, 102, 241, 0.045) 1px, transparent 1px) !important;
+    linear-gradient(rgba(190, 18, 60, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(190, 18, 60, 0.035) 1px, transparent 1px) !important;
   background-size: 56px 56px;
   mask-image: radial-gradient(ellipse at center, black 15%, transparent 78%);
   -webkit-mask-image: radial-gradient(ellipse at center, black 15%, transparent 78%);
@@ -3985,7 +3994,7 @@ body {
   display: block !important;
   width: 52rem;
   height: 52rem;
-  background: radial-gradient(circle, rgba(129, 140, 248, 0.12), rgba(196, 181, 253, 0.06) 38%, transparent 70%) !important;
+  background: radial-gradient(circle, rgba(251, 113, 133, 0.16), rgba(244, 114, 182, 0.08) 38%, transparent 70%) !important;
 }
 
 .animated-gradient > div {
@@ -3993,23 +4002,23 @@ body {
 }
 
 .bg-orb-1 {
-  background: radial-gradient(circle, rgba(129, 140, 248, 0.2), transparent 70%) !important;
+  background: radial-gradient(circle, rgba(251, 113, 133, 0.22), transparent 70%) !important;
 }
 
 .bg-orb-2 {
-  background: radial-gradient(circle, rgba(192, 132, 252, 0.16), transparent 70%) !important;
+  background: radial-gradient(circle, rgba(244, 114, 182, 0.18), transparent 70%) !important;
 }
 
 .bg-orb-3 {
-  background: radial-gradient(circle, rgba(103, 232, 249, 0.13), transparent 70%) !important;
+  background: radial-gradient(circle, rgba(251, 146, 60, 0.14), transparent 70%) !important;
 }
 
 .bg-orb-4 {
-  background: radial-gradient(circle, rgba(251, 191, 36, 0.08), transparent 70%) !important;
+  background: radial-gradient(circle, rgba(225, 29, 72, 0.11), transparent 70%) !important;
 }
 
 .bg-orb-5 {
-  background: radial-gradient(circle, rgba(165, 180, 252, 0.15), transparent 70%) !important;
+  background: radial-gradient(circle, rgba(253, 186, 116, 0.16), transparent 70%) !important;
 }
 
 .bg-stars {

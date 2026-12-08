@@ -79,15 +79,17 @@ const ProjectCard = ({
             Live Demo
             <HiExternalLink className="ml-2 h-4 w-4" />
           </a>
-          <a
-            href={project.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="project-github-link inline-flex items-center rounded-lg border border-gray-200 px-3 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-100 focus:outline-none focus:ring-4 focus:ring-gray-200"
-          >
-            <HiCode className="mr-2 h-4 w-4" />
-            GitHub
-          </a>
+          {project.githubUrl && (
+            <a
+              href={project.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="project-github-link inline-flex items-center rounded-lg border border-gray-200 px-3 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-100 focus:outline-none focus:ring-4 focus:ring-gray-200"
+            >
+              <HiCode className="mr-2 h-4 w-4" />
+              GitHub
+            </a>
+          )}
         </div>
       </div>
     </motion.div>
