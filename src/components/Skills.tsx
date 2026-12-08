@@ -66,12 +66,12 @@ const SkillCard = ({ name, icon, color, index }: SkillCardProps) => {
       className="skill-card group flex cursor-pointer flex-col items-center gap-2 rounded-2xl p-3"
     >
       <motion.div
-        className="skill-icon flex h-12 w-12 items-center justify-center rounded-2xl transition-all duration-300"
+        className="skill-icon flex h-12 w-12 items-center justify-center rounded-2xl"
         whileHover={{ scale: 1.12, rotate: 6 }}
       >
         {Icon && (
           <Icon
-            className="h-7 w-7 transition-all duration-300"
+            className="h-7 w-7 transition-colors duration-300"
             style={{ color }}
           />
         )}
@@ -98,7 +98,7 @@ const SkillSection = ({
     initial={{ opacity: 0, y: 30 }}
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true }}
-    transition={{ duration: 0.5, delay: index * 0.08 }}
+    transition={{ duration: 0.4, delay: index * 0.04 }}
     className="skill-section skill-section-panel"
   >
     <div className="skill-section-heading">
@@ -162,7 +162,7 @@ const Skills = () => {
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
+          transition={{ duration: 0.4 }}
         >
           <h2 className="section-heading">
             My <span className="gradient-text">Skills</span>

@@ -126,7 +126,7 @@ const Hero = () => {
                 href={socialLinks.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hero-social hero-social-github w-12 h-12 rounded-full glass-card flex items-center justify-center text-gray-400 hover:border-primary/30 transition-all"
+                className="hero-social hero-social-github w-12 h-12 rounded-full glass-card flex items-center justify-center text-gray-400 hover:border-primary/30 transition-colors"
                 aria-label="Yesh Thakur on GitHub"
                 whileHover={{ scale: 1.1, y: -3 }}
                 whileTap={{ scale: 0.95 }}
@@ -137,7 +137,7 @@ const Hero = () => {
                 href={socialLinks.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hero-social hero-social-linkedin w-12 h-12 rounded-full glass-card flex items-center justify-center text-gray-400 hover:border-primary/30 transition-all"
+                className="hero-social hero-social-linkedin w-12 h-12 rounded-full glass-card flex items-center justify-center text-gray-400 hover:border-primary/30 transition-colors"
                 aria-label="Yesh Thakur on LinkedIn"
                 whileHover={{ scale: 1.1, y: -3 }}
                 whileTap={{ scale: 0.95 }}
@@ -148,7 +148,7 @@ const Hero = () => {
                 href={`https://mail.google.com/mail/?view=cm&to=${socialLinks.email}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hero-social hero-social-email w-12 h-12 rounded-full glass-card flex items-center justify-center text-gray-400 hover:border-primary/30 transition-all"
+                className="hero-social hero-social-email w-12 h-12 rounded-full glass-card flex items-center justify-center text-gray-400 hover:border-primary/30 transition-colors"
                 aria-label="Email Yesh Thakur"
                 whileHover={{ scale: 1.1, y: -3 }}
                 whileTap={{ scale: 0.95 }}

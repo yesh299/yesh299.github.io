@@ -18,35 +18,66 @@ const Navbar = () => {
   const [activeLink, setActiveLink] = useState("#home");
   useEffect(() => {
     let frameId: number | null = null;
-    const sections = navLinks.map((link) => link.href.slice(1)).reverse();
+    let sectionObserver: IntersectionObserver | null = null;
+    const sectionIds = navLinks.map((link) => link.href.slice(1));
+    const sections = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((element): element is HTMLElement => element !== null);
+    const activeSections = new Set<string>();
 
-    const updateNavigation = () => {
+    const updateScrolled = () => {
       frameId = null;
       const nextScrolled = window.scrollY > 50;
       setScrolled((current) => current === nextScrolled ? current : nextScrolled);
-
-      for (const section of sections) {
-        const element = document.getElementById(section);
-        if (element && element.getBoundingClientRect().top <= 100) {
-          const nextActiveLink = `#${section}`;
-          setActiveLink((current) =>
-            current === nextActiveLink ? current : nextActiveLink,
-          );
-          return;
-        }
-      }
     };
 
     const handleScroll = () => {
       if (frameId === null) {
-        frameId = window.requestAnimationFrame(updateNavigation);
+        frameId = window.requestAnimationFrame(updateScrolled);
       }
     };
 
+    const observeActiveSection = () => {
+      sectionObserver?.disconnect();
+      activeSections.clear();
+      const activationLine = Math.min(100, window.innerHeight - 1);
+      const bottomInset = Math.max(0, window.innerHeight - activationLine - 1);
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              activeSections.add(entry.target.id);
+            } else {
+              activeSections.delete(entry.target.id);
+            }
+          }
+
+          const currentSection = sectionIds
+            .filter((id) => activeSections.has(id))
+            .pop();
+          if (currentSection) {
+            const nextActiveLink = `#${currentSection}`;
+            setActiveLink((current) =>
+              current === nextActiveLink ? current : nextActiveLink,
+            );
+          }
+        },
+        {
+          rootMargin: `-${activationLine}px 0px -${bottomInset}px 0px`,
+        },
+      );
+      sectionObserver = observer;
+      sections.forEach((section) => observer.observe(section));
+    };
+
     handleScroll();
+    observeActiveSection();
     window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", observeActiveSection);
     return () => {
       window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", observeActiveSection);
+      sectionObserver?.disconnect();
       if (frameId !== null) {
         window.cancelAnimationFrame(frameId);
       }
@@ -68,7 +99,7 @@ const Navbar = () => {
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       transition={{ duration: 0.5 }}
-      className={`fixed top-0 left-0 right-0 z-[9999] transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-[9999] transition-[background-color,border-color,box-shadow] duration-300 ${
         scrolled ? "glass shadow-lg shadow-black/10" : "bg-transparent"
       }`}
     >

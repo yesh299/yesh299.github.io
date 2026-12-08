@@ -74,7 +74,7 @@ const Contact = () => {
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
+          transition={{ duration: 0.4 }}
         >
           <p className="section-label">Connect With Me</p>
           <h2 className="section-heading contact-heading">
@@ -89,7 +89,7 @@ const Contact = () => {
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
+            transition={{ duration: 0.4 }}
           >
             <div className="glass-card contact-info-card contact-panel p-8">
               <h3 className="text-2xl font-semibold text-white mb-6">
@@ -131,7 +131,7 @@ const Contact = () => {
                     href={socialLinks.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="contact-social flex h-11 w-11 items-center justify-center rounded-xl bg-white/5 text-gray-400 transition-all hover:text-white hover:bg-primary/20"
+                    className="contact-social flex h-11 w-11 items-center justify-center rounded-xl bg-white/5 text-gray-400 transition-colors hover:text-white hover:bg-primary/20"
                     aria-label="Yesh Thakur on GitHub"
                     whileHover={{ scale: 1.1 }}
                   >
@@ -147,7 +147,7 @@ const Contact = () => {
                     href={socialLinks.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="contact-social flex h-11 w-11 items-center justify-center rounded-xl bg-white/5 text-gray-400 transition-all hover:text-white hover:bg-primary/20"
+                    className="contact-social flex h-11 w-11 items-center justify-center rounded-xl bg-white/5 text-gray-400 transition-colors hover:text-white hover:bg-primary/20"
                     aria-label="Yesh Thakur on LinkedIn"
                     whileHover={{ scale: 1.1 }}
                   >
@@ -169,7 +169,7 @@ const Contact = () => {
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
+            transition={{ duration: 0.4 }}
           >
             <form onSubmit={handleSubmit} className="glass-card contact-form-panel p-8">
               <h3 className="text-2xl font-semibold text-white mb-6">

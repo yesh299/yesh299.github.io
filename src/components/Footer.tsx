@@ -12,6 +12,7 @@ const Footer = () => {
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
+            transition={{ duration: 0.4 }}
           >
             <p className="footer-brand">
               <span className="footer-brand-mark">Y</span>
@@ -28,6 +29,7 @@ const Footer = () => {
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
+            transition={{ duration: 0.4 }}
             className="footer-links"
           >
             <a
@@ -66,6 +68,7 @@ const Footer = () => {
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
+            transition={{ duration: 0.4 }}
             className="footer-copy"
           >
             &copy; {currentYear} All rights reserved.

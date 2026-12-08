@@ -15,7 +15,7 @@ const Experience = () => {
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
+            transition={{ duration: 0.4 }}
           >
             <h2 className="section-heading">
               My <span className="gradient-text">Experience</span>
@@ -28,7 +28,7 @@ const Experience = () => {
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
+              transition={{ duration: 0.4 }}
             >
               <div className="glass-card journey-panel experience-panel p-6 md:p-8">
                 <div className="journey-panel-heading flex items-center gap-4 mb-6">
@@ -94,7 +94,7 @@ const Experience = () => {
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
+            transition={{ duration: 0.4 }}
           >
             <h2 className="section-heading">
               My <span className="gradient-text">Education</span>
@@ -106,7 +106,7 @@ const Experience = () => {
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
+            transition={{ duration: 0.4 }}
           >
             <div className="glass-card journey-panel education-panel p-6 md:p-8">
               <div className="journey-panel-heading flex items-center gap-4 mb-6">
@@ -173,7 +173,7 @@ const Experience = () => {
         <AnimatePresence>
           {showCertificate && (
             <motion.div
-              className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
+              className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm sm:backdrop-blur-[2px]"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}

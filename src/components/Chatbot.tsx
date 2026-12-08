@@ -518,7 +518,7 @@ const Chatbot = () => {
       <AnimatePresence>
         {selectedCertificate && (
           <motion.div
-            className="fixed inset-0 z-[10000] flex items-center justify-center bg-black/80 p-2 backdrop-blur-sm sm:p-4"
+            className="fixed inset-0 z-[10000] flex items-center justify-center bg-black/80 p-2 backdrop-blur-sm sm:backdrop-blur-[2px] sm:p-4"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}

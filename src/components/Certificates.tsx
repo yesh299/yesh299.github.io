@@ -1,10 +1,82 @@
-import { useState } from "react";
+import { memo, useCallback, useState } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { HiX, HiZoomIn } from "react-icons/hi";
 import { certificates } from "../data/portfolioData";
 
 const isPdf = (source: string) => source.toLowerCase().endsWith(".pdf");
+
+type Certificate = (typeof certificates)[number];
+
+const CertificateCard = memo(
+  ({
+    certificate,
+    index,
+    onSelect,
+  }: {
+    certificate: Certificate;
+    index: number;
+    onSelect: (certificate: Certificate) => void;
+  }) => (
+    <motion.div
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{
+        duration: 0.4,
+        delay: index * 0.04,
+        ease: [0.22, 1, 0.36, 1],
+      }}
+      role="button"
+      tabIndex={0}
+      aria-haspopup="dialog"
+      aria-label={`View ${certificate.title} certificate`}
+      onKeyDown={(event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          onSelect(certificate);
+        }
+      }}
+      whileHover={{ y: -6 }}
+      className="certificate-card achievement-frame group cursor-pointer"
+      onClick={() => onSelect(certificate)}
+    >
+      <div className="certificate-media relative overflow-hidden">
+        <span className="certificate-number">
+          {String(index + 1).padStart(2, "0")}
+        </span>
+        {isPdf(certificate.image) ? (
+          <iframe
+            src={certificate.image}
+            title={`${certificate.title} preview`}
+            className="certificate-image h-48 w-full pointer-events-none"
+            loading="lazy"
+          />
+        ) : (
+          <img
+            src={certificate.image}
+            alt={certificate.title}
+            className="certificate-image h-48 w-full object-cover group-hover:scale-105 transition-transform duration-500"
+            loading="lazy"
+            decoding="async"
+          />
+        )}
+        <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+          <div className="certificate-zoom flex h-11 w-11 items-center justify-center rounded-full">
+            <HiZoomIn className="w-6 h-6 text-white" />
+          </div>
+        </div>
+      </div>
+
+      <div className="certificate-card-body p-5">
+        <h3 className="text-sm font-bold leading-snug">{certificate.title}</h3>
+        <p className="mt-2 text-xs leading-relaxed">
+          {certificate.description}
+        </p>
+      </div>
+    </motion.div>
+  ),
+);
 
 const Certificates = () => {
   const [selected, setSelected] = useState<{
@@ -13,6 +85,10 @@ const Certificates = () => {
     description: string;
   } | null>(null);
   const [imageError, setImageError] = useState(false);
+  const handleSelect = useCallback((certificate: Certificate) => {
+    setImageError(false);
+    setSelected(certificate);
+  }, []);
 
   return (
     <section id="certificates" className="py-20 md:py-28 relative">
@@ -21,7 +97,7 @@ const Certificates = () => {
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
         >
           <h2 className="section-heading">
             My <span className="gradient-text font-display">Certificates</span>
@@ -32,74 +108,13 @@ const Certificates = () => {
         </motion.div>
 
         <div className="certificates-grid grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {certificates.map((cert, index) => (
-            <motion.div
-              key={cert.title}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{
-                duration: 0.62,
-                delay: index * 0.08,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              role="button"
-              tabIndex={0}
-              aria-haspopup="dialog"
-              aria-label={`View ${cert.title} certificate`}
-              onKeyDown={(event) => {
-                if (event.key === "Enter" || event.key === " ") {
-                  event.preventDefault();
-                  setImageError(false);
-                  setSelected(cert);
-                }
-              }}
-              whileHover={{ y: -6 }}
-              className="certificate-card achievement-frame group cursor-pointer"
-              onClick={() => {
-                setImageError(false);
-                setSelected(cert);
-              }}
-            >
-              {/* Certificate Image */}
-              <div className="certificate-media relative overflow-hidden">
-                <span className="certificate-number">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                {isPdf(cert.image) ? (
-                  <iframe
-                    src={cert.image}
-                    title={`${cert.title} preview`}
-                    className="certificate-image h-48 w-full pointer-events-none"
-                    loading="lazy"
-                  />
-                ) : (
-                  <img
-                    src={cert.image}
-                    alt={cert.title}
-                    className="certificate-image h-48 w-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                )}
-                {/* Hover overlay */}
-                <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                  <div className="certificate-zoom flex h-11 w-11 items-center justify-center rounded-full">
-                    <HiZoomIn className="w-6 h-6 text-white" />
-                  </div>
-                </div>
-              </div>
-
-              {/* Title + Description */}
-              <div className="certificate-card-body p-5">
-                <h3 className="text-sm font-bold leading-snug">
-                  {cert.title}
-                </h3>
-                <p className="mt-2 text-xs leading-relaxed">
-                  {cert.description}
-                </p>
-              </div>
-            </motion.div>
+          {certificates.map((certificate, index) => (
+            <CertificateCard
+              key={certificate.title}
+              certificate={certificate}
+              index={index}
+              onSelect={handleSelect}
+            />
           ))}
         </div>
       </div>
@@ -119,7 +134,7 @@ const Certificates = () => {
               onClick={() => setSelected(null)}
             >
               {/* Backdrop */}
-              <div className="absolute inset-0 bg-black/85 backdrop-blur-sm" />
+              <div className="absolute inset-0 bg-black/85 backdrop-blur-sm sm:backdrop-blur-[2px]" />
 
               {/* Modal Content */}
               <motion.div
@@ -160,6 +175,7 @@ const Certificates = () => {
                         src={selected.image}
                         alt={selected.title}
                         className="certificate-modal-image"
+                        decoding="async"
                         onError={() => setImageError(true)}
                       />
                     )}
