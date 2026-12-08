@@ -71,6 +71,8 @@ const Experience = () => {
                       src={experience.image}
                       alt="Internship certificate from Tekshapers Software Solutions"
                       className="certificate-preview-image h-64 w-full rounded-xl object-contain"
+                      loading="lazy"
+                      decoding="async"
                     />
                     <span className="absolute inset-0 flex items-center justify-center bg-black/45 opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
                       <span className="experience-certificate-action flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold">
@@ -175,6 +177,9 @@ const Experience = () => {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
+              role="dialog"
+              aria-modal="true"
+              aria-label="Internship certificate preview"
               onClick={() => setShowCertificate(false)}
             >
               <motion.div
@@ -196,6 +201,9 @@ const Experience = () => {
                   src={experience.image}
                   alt="Full-size internship certificate from Tekshapers Software Solutions"
                   className="max-h-[88vh] max-w-full rounded-xl bg-white object-contain shadow-2xl"
+                  width={1128}
+                  height={1600}
+                  decoding="async"
                 />
               </motion.div>
             </motion.div>

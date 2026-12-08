@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { HiMenu, HiX } from "react-icons/hi";
-import { personalInfo } from "../data/portfolioData";
+import { personalInfo, profileImage } from "../data/portfolioData";
 
 const navLinks = [
   { name: "Home", href: "#home" },
@@ -17,24 +17,40 @@ const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [activeLink, setActiveLink] = useState("#home");
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
+    let frameId: number | null = null;
+    const sections = navLinks.map((link) => link.href.slice(1)).reverse();
 
-      const sections = navLinks.map((link) => link.href.slice(1));
-      for (const section of sections.reverse()) {
+    const updateNavigation = () => {
+      frameId = null;
+      const nextScrolled = window.scrollY > 50;
+      setScrolled((current) => current === nextScrolled ? current : nextScrolled);
+
+      for (const section of sections) {
         const element = document.getElementById(section);
-        if (element) {
-          const rect = element.getBoundingClientRect();
-          if (rect.top <= 100) {
-            setActiveLink(`#${section}`);
-            break;
-          }
+        if (element && element.getBoundingClientRect().top <= 100) {
+          const nextActiveLink = `#${section}`;
+          setActiveLink((current) =>
+            current === nextActiveLink ? current : nextActiveLink,
+          );
+          return;
         }
       }
     };
 
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    const handleScroll = () => {
+      if (frameId === null) {
+        frameId = window.requestAnimationFrame(updateNavigation);
+      }
+    };
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      if (frameId !== null) {
+        window.cancelAnimationFrame(frameId);
+      }
+    };
   }, []);
 
   const handleClick = (href: string) => {
@@ -68,9 +84,12 @@ const Navbar = () => {
             whileHover={{ scale: 1.05 }}
           >
             <img
-              src="/profile picture.jpeg"
+              src={profileImage}
               alt={personalInfo.name}
               className="h-10 w-10 rounded-full border-2 border-indigo-400/40 object-cover shadow-md shadow-indigo-500/20"
+              width={900}
+              height={900}
+              decoding="async"
             />
             <span className="brand-name">Yesh</span>
           </motion.a>

@@ -43,6 +43,17 @@ const Certificates = () => {
                 delay: index * 0.08,
                 ease: [0.22, 1, 0.36, 1],
               }}
+              role="button"
+              tabIndex={0}
+              aria-haspopup="dialog"
+              aria-label={`View ${cert.title} certificate`}
+              onKeyDown={(event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                  event.preventDefault();
+                  setImageError(false);
+                  setSelected(cert);
+                }
+              }}
               whileHover={{ y: -6 }}
               className="certificate-card achievement-frame group cursor-pointer"
               onClick={() => {
@@ -60,12 +71,15 @@ const Certificates = () => {
                     src={cert.image}
                     title={`${cert.title} preview`}
                     className="certificate-image h-48 w-full pointer-events-none"
+                    loading="lazy"
                   />
                 ) : (
                   <img
                     src={cert.image}
                     alt={cert.title}
                     className="certificate-image h-48 w-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    loading="lazy"
+                    decoding="async"
                   />
                 )}
                 {/* Hover overlay */}
@@ -99,6 +113,9 @@ const Certificates = () => {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="certificate-modal-title"
               onClick={() => setSelected(null)}
             >
               {/* Backdrop */}
@@ -120,6 +137,7 @@ const Certificates = () => {
                 <button
                   onClick={() => setSelected(null)}
                   className="absolute -top-4 -right-4 z-20 w-10 h-10 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center text-white shadow-lg hover:scale-110 transition-transform"
+                  aria-label="Close certificate preview"
                 >
                   <HiX className="w-5 h-5" />
                 </button>
@@ -149,7 +167,7 @@ const Certificates = () => {
                 </div>
 
                 {/* Title */}
-                <p className="text-center font-bold mt-4 text-xl gradient-text font-display">
+                <p id="certificate-modal-title" className="text-center font-bold mt-4 text-xl gradient-text font-display">
                   {selected.title}
                 </p>
               </motion.div>

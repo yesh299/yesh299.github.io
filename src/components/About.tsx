@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { aboutText, personalInfo } from "../data/portfolioData";
+import { aboutText, personalInfo, profileImage } from "../data/portfolioData";
 import { HiAcademicCap, HiLocationMarker, HiCode } from "react-icons/hi";
 
 const About = () => {
@@ -45,9 +45,13 @@ const About = () => {
               <span className="about-image-badge">Full Stack Developer</span>
               <div className="about-image-frame w-72 h-72 md:w-96 md:h-96 rounded-2xl overflow-hidden border border-white/10 shadow-2xl shadow-primary/10">
                 <img
-                  src="/profile picture.jpeg"
+                  src={profileImage}
                   alt="Yesh Thakur"
                   className="about-image w-full h-full object-cover"
+                  width={900}
+                  height={900}
+                  loading="lazy"
+                  decoding="async"
                 />
               </div>
               <div className="about-decoration about-decoration-bottom absolute -bottom-4 -right-4 w-32 h-32 bg-gradient-to-br from-primary/20 to-secondary/20 rounded-2xl border border-white/10 -z-10" />

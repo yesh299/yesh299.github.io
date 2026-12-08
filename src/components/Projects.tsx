@@ -27,6 +27,10 @@ const ProjectCard = ({
             src={project.image}
             alt={project.title}
             className="h-56 w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+            width={project.imageWidth}
+            height={project.imageHeight}
+            loading="lazy"
+            decoding="async"
           />
         ) : (
           <div className="flex h-56 items-center justify-center bg-gradient-to-br from-primary/10 via-dark-light to-secondary/10">

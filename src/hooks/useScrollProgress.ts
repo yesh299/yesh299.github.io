@@ -1,19 +1,33 @@
-import { useState, useEffect } from 'react';
+import { useEffect, type RefObject } from "react";
 
-export const useScrollProgress = () => {
-  const [progress, setProgress] = useState(0);
-
+export const useScrollProgress = (progressRef: RefObject<HTMLDivElement>) => {
   useEffect(() => {
-    const handleScroll = () => {
+    let frameId: number | null = null;
+    const updateProgress = () => {
+      frameId = null;
       const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
       const scrollPosition = window.scrollY;
-      const progress = totalHeight > 0 ? (scrollPosition / totalHeight) * 100 : 0;
-      setProgress(progress);
+      const nextProgress =
+        totalHeight > 0 ? (scrollPosition / totalHeight) * 100 : 0;
+      if (progressRef.current) {
+        progressRef.current.style.transform = `scaleX(${nextProgress / 100})`;
+      }
     };
 
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
-  return progress;
+    const handleScroll = () => {
+      if (frameId === null) {
+        frameId = window.requestAnimationFrame(updateProgress);
+      }
+    };
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      if (frameId !== null) {
+        window.cancelAnimationFrame(frameId);
+      }
+    };
+  }, [progressRef]);
 };

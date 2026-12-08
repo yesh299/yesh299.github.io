@@ -67,17 +67,6 @@ const SkillCard = ({ name, icon, color, index }: SkillCardProps) => {
     >
       <motion.div
         className="skill-icon flex h-12 w-12 items-center justify-center rounded-2xl transition-all duration-300"
-        animate={{
-          y: [0, -6, 0],
-          rotate: [0, -4, 4, 0],
-          scale: [1, 1.04, 1],
-        }}
-        transition={{
-          duration: 2.4,
-          repeat: Infinity,
-          delay: index * 0.12,
-          ease: "easeInOut",
-        }}
         whileHover={{ scale: 1.12, rotate: 6 }}
       >
         {Icon && (

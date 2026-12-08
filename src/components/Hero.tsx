@@ -1,44 +1,14 @@
-import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { HiArrowDown, HiDownload, HiMail } from "react-icons/hi";
 import { SiGithub } from "react-icons/si";
 import { FaLinkedinIn } from "react-icons/fa";
-import { personalInfo, typingTexts, socialLinks } from "../data/portfolioData";
+import {
+  personalInfo,
+  profileImage,
+  socialLinks,
+} from "../data/portfolioData";
 
 const Hero = () => {
-  const [textIndex, setTextIndex] = useState(0);
-  const [charIndex, setCharIndex] = useState(0);
-  const [isDeleting, setIsDeleting] = useState(false);
-  const [displayText, setDisplayText] = useState("");
-
-  useEffect(() => {
-    const currentText = typingTexts[textIndex];
-
-    const timeout = setTimeout(
-      () => {
-        if (!isDeleting) {
-          setDisplayText(currentText.slice(0, charIndex + 1));
-          setCharIndex((prev) => prev + 1);
-
-          if (charIndex === currentText.length) {
-            setTimeout(() => setIsDeleting(true), 1500);
-          }
-        } else {
-          setDisplayText(currentText.slice(0, charIndex - 1));
-          setCharIndex((prev) => prev - 1);
-
-          if (charIndex === 0) {
-            setIsDeleting(false);
-            setTextIndex((prev) => (prev + 1) % typingTexts.length);
-          }
-        }
-      },
-      isDeleting ? 50 : 100,
-    );
-
-    return () => clearTimeout(timeout);
-  }, [charIndex, isDeleting, textIndex]);
-
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id);
     if (element) element.scrollIntoView({ behavior: "smooth" });
@@ -84,9 +54,13 @@ const Hero = () => {
           >
             <div className="hero-profile-frame relative w-32 h-32 md:w-40 md:h-40 rounded-full overflow-hidden border-8 border-white shadow-xl shadow-primary/10">
               <img
-                src="/profile picture.jpeg"
+                src={profileImage}
                 alt="Yesh Thakur"
                 className="w-full h-full object-cover"
+                width={900}
+                height={900}
+                fetchPriority="high"
+                decoding="async"
               />
             </div>
           </motion.div>
@@ -153,6 +127,7 @@ const Hero = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hero-social hero-social-github w-12 h-12 rounded-full glass-card flex items-center justify-center text-gray-400 hover:border-primary/30 transition-all"
+                aria-label="Yesh Thakur on GitHub"
                 whileHover={{ scale: 1.1, y: -3 }}
                 whileTap={{ scale: 0.95 }}
               >
@@ -163,6 +138,7 @@ const Hero = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hero-social hero-social-linkedin w-12 h-12 rounded-full glass-card flex items-center justify-center text-gray-400 hover:border-primary/30 transition-all"
+                aria-label="Yesh Thakur on LinkedIn"
                 whileHover={{ scale: 1.1, y: -3 }}
                 whileTap={{ scale: 0.95 }}
               >
@@ -173,6 +149,7 @@ const Hero = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hero-social hero-social-email w-12 h-12 rounded-full glass-card flex items-center justify-center text-gray-400 hover:border-primary/30 transition-all"
+                aria-label="Email Yesh Thakur"
                 whileHover={{ scale: 1.1, y: -3 }}
                 whileTap={{ scale: 0.95 }}
               >

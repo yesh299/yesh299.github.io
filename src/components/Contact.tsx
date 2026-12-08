@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import emailjs from "@emailjs/browser";
 import { HiMail, HiLocationMarker, HiPaperAirplane } from "react-icons/hi";
 import { socialLinks, personalInfo } from "../data/portfolioData";
 
@@ -31,6 +30,7 @@ const Contact = () => {
     setLoading(true);
     setError("");
     try {
+      const { default: emailjs } = await import("@emailjs/browser");
       await emailjs.send(
         EMAILJS_SERVICE_ID,
         EMAILJS_TEMPLATE_ID,
@@ -132,6 +132,7 @@ const Contact = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     className="contact-social flex h-11 w-11 items-center justify-center rounded-xl bg-white/5 text-gray-400 transition-all hover:text-white hover:bg-primary/20"
+                    aria-label="Yesh Thakur on GitHub"
                     whileHover={{ scale: 1.1 }}
                   >
                     <svg
@@ -147,6 +148,7 @@ const Contact = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     className="contact-social flex h-11 w-11 items-center justify-center rounded-xl bg-white/5 text-gray-400 transition-all hover:text-white hover:bg-primary/20"
+                    aria-label="Yesh Thakur on LinkedIn"
                     whileHover={{ scale: 1.1 }}
                   >
                     <svg

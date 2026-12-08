@@ -1,3 +1,22 @@
+import activeListeningCertificate from "../assets/certificate-active-listening.webp";
+import amityCertificate from "../assets/certificate-amity.webp";
+import criticalThinkingCertificate from "../assets/certificate-critical-thinking.webp";
+import dataEngineeringCertificate from "../assets/certificate-data-engineering.webp";
+import databaseCertificate from "../assets/certificate-database-oracle.webp";
+import deliveryProjectCertificate from "../assets/certificate-delivery-project.webp";
+import fullStackAiCertificate from "../assets/certificate-fullstack-ai.webp";
+import jobPreparationCertificate from "../assets/certificate-job-preparation.webp";
+import nextGenCertificate from "../assets/certificate-next-gen.webp";
+import foodDeliveryImage from "../assets/project-food-delivery.webp";
+import passwordGeneratorImage from "../assets/project-password-generator.webp";
+import qrGeneratorImage from "../assets/project-qr-generator.webp";
+import quizImage from "../assets/project-quiz.webp";
+import internshipCertificate from "../assets/internship-certificate.webp";
+import skillIndiaCertificate from "../assets/skill-india-certificate.pdf";
+import profileImage from "../assets/profile-picture.webp";
+
+export { profileImage };
+
 export const personalInfo = {
   name: "Yesh Thakur",
   title: "Full Stack Developer | React Developer | AI Enthusiast",
@@ -16,13 +35,6 @@ export const socialLinks = {
   email: "tyesh3651@gmail.com",
   Vercel: "https://vercel.com/yesh-kumars-projects-ada638f0",
 };
-
-export const typingTexts = [
-  "React Developer",
-  "Full Stack Developer",
-  "AI Enthusiast",
-  "Frontend Developer",
-];
 
 export const aboutText = `I am a BCA student at Amity University Jharkhand with a strong passion for Full Stack Web Development. I specialize in building modern, responsive web applications using React, TypeScript, and Tailwind CSS. Currently, I am expanding my expertise into Artificial Intelligence, AI Agents, and Model Context Protocol (MCP) to build intelligent, scalable solutions. I love solving real-world problems through clean, maintainable code and focus on delivering exceptional user experiences with scalable backend architectures.`;
 
@@ -69,7 +81,9 @@ export const projects = [
     techStack: ["JavaScript", "Node.js", "Express.js", "MongoDB", "REST API"],
     liveUrl: "https://food-del-ten-blue.vercel.app",
     githubUrl: "https://github.com/yesh299",
-    image: "/food delivary aap.png",
+    image: foodDeliveryImage,
+    imageWidth: 1200,
+    imageHeight: 800,
   },
   {
     id: 2,
@@ -79,7 +93,9 @@ export const projects = [
     techStack: ["HTML", "CSS", "JavaScript"],
     liveUrl: "https://qr-code-generator-seven-steel.vercel.app",
     githubUrl: "https://github.com/yesh299",
-    image: "/qr generator.png",
+    image: qrGeneratorImage,
+    imageWidth: 1200,
+    imageHeight: 670,
   },
   {
     id: 3,
@@ -89,7 +105,9 @@ export const projects = [
     techStack: ["HTML", "CSS", "JavaScript"],
     liveUrl: "https://random-password-generator-lyart-one.vercel.app",
     githubUrl: "https://github.com/yesh299",
-    image: "/random password generator.png",
+    image: passwordGeneratorImage,
+    imageWidth: 1200,
+    imageHeight: 655,
   },
   {
     id: 4,
@@ -99,7 +117,9 @@ export const projects = [
     techStack: ["HTML", "CSS", "JavaScript"],
     liveUrl: "https://quiz-app-lemon-beta-89.vercel.app",
     githubUrl: "https://github.com/yesh299",
-    image: "/quiz app.png",
+    image: quizImage,
+    imageWidth: 1200,
+    imageHeight: 675,
   },
 ];
 
@@ -107,7 +127,7 @@ export const experience = {
   title: "Full Stack Developer Intern",
   company: "Tekshapers Software Solutions Pvt. Ltd.",
   duration: "03 August 2026 – 16 September 2026 · 45 days · Onsite",
-  image: "/intership 1.jpeg",
+  image: internshipCertificate,
   content:
     "Completed a 45-day onsite internship focused on full stack development. Worked on web application development, implementation, testing, and related software development tasks while building practical experience with professional development workflows.",
 };
@@ -125,61 +145,61 @@ export const education = {
 export const certificates = [
   {
     title: "Full Stack Web Development with AI",
-    image: "/fullstake Web Devlopment with Ai.jpg",
+    image: fullStackAiCertificate,
     description:
       "Comprehensive full stack course integrating AI tools and modern frameworks.",
   },
   {
     title: "Full Stack Delivery Project",
-    image: "/Full stake delivery project certificate.jpg",
+    image: deliveryProjectCertificate,
     description:
       "Built and deployed a complete food delivery platform end-to-end.",
   },
   {
     title: "Data Engineering",
-    image: "/Data Engineering.jpg",
+    image: dataEngineeringCertificate,
     description:
       "Learned data pipelines, ETL processes, and data management fundamentals.",
   },
   {
     title: "Database Management ",
-    image: "/DataBase With Oracle.jpg",
+    image: databaseCertificate,
     description:
       "Hands-on experience with Oracle SQL, database design, and query optimization.",
   },
   {
     title: "Next Gen Technologies",
-    image: "/Next Gen Technoligies.jpg",
+    image: nextGenCertificate,
     description:
       "Explored cloud computing, AI, and emerging software technology trends.",
   },
   {
     title: "Critical Thinking In AI Era",
-    image: "/Critical Thinking In Ai Era.jpg",
+    image: criticalThinkingCertificate,
     description:
       "Developed analytical and problem-solving skills for the age of AI.",
   },
   {
     title: "Active Listening",
-    image: "/Active Listning.jpg",
+    image: activeListeningCertificate,
     description:
       "Enhanced communication and interpersonal skills through active listening.",
   },
   {
     title: "Internship & Job Preparation",
-    image: "/Intership and Job prepration.jpg",
+    image: jobPreparationCertificate,
     description:
       "Resume building, interview prep, and professional workplace readiness.",
   },
   {
     title: "Amity University Solve It Event",
-    image: "/amity certificate.jpeg",
+    image: amityCertificate,
     description:
       "Certificate of participation in the Solve It event organized by Amity Institute of Information Technology.",
   },
   {
     title: "Skill India",
-    image: "/SKILL INDIA N.S.D.C CERTIFICATE.pdf",
+    image: skillIndiaCertificate,
     description:
       "Skill India and NSDC certificate recognizing professional learning and skill development.",
   },
