@@ -340,13 +340,13 @@ const Chatbot = () => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
             transition={{ duration: 0.2 }}
-            className="chatbot-shell mb-3 flex h-[min(520px,calc(100svh-7rem))] w-full flex-col overflow-hidden rounded-[1.35rem] border border-rose-100 bg-white/95 shadow-2xl shadow-red-950/20 backdrop-blur-xl sm:h-[470px] sm:w-[340px]"
+            className="chatbot-shell mb-3 ml-auto flex h-[min(480px,calc(100svh-7rem))] w-full max-w-[320px] flex-col overflow-hidden rounded-[1.35rem] border border-rose-100 bg-white/95 shadow-2xl shadow-red-950/20 backdrop-blur-xl sm:h-[430px] sm:w-[320px]"
             aria-label="Portfolio assistant"
           >
             <header className="chatbot-header flex items-center justify-between border-b border-white/10 bg-gradient-to-r from-rose-500/25 via-red-500/15 to-orange-400/10 px-4 py-3">
               <div className="flex items-center gap-3">
                 <div className="chatbot-brand-icon relative flex h-9 w-9 items-center justify-center rounded-full bg-white text-rose-700 shadow-md">
-                  <MdSmartToy className="h-5 w-5" />
+                  <MdSmartToy className="h-4 w-4" />
                   <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-[#151b30] bg-emerald-400" />
                 </div>
                 <div>
@@ -593,7 +593,7 @@ const Chatbot = () => {
         className="chatbot-launcher relative ml-auto flex h-14 w-14 items-center justify-center rounded-full border border-rose-300 bg-gradient-to-br from-red-500 to-rose-700 text-white shadow-lg shadow-red-300/60"
         aria-label={isOpen ? "Close portfolio assistant" : "Open portfolio assistant"}
       >
-        <MdSmartToy className="chatbot-launcher-icon h-7 w-7" />
+        <MdSmartToy className="chatbot-launcher-icon h-6 w-6" />
         <span className="chatbot-online-dot absolute right-0 top-0 h-3.5 w-3.5 rounded-full border-2 border-white bg-emerald-400" />
       </motion.button>
     </div>

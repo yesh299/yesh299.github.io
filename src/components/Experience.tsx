@@ -54,10 +54,10 @@ const Experience = () => {
                     <p className="text-primary text-sm font-medium mb-2">
                       {experience.company}
                     </p>
-                    <p className="experience-duration text-gray-500 text-xs mb-3">
+                    <p className="experience-duration text-green-300 text-xs mb-3">
                       {experience.duration}
                     </p>
-                    <p className="text-gray-400 text-sm leading-relaxed">
+                    <p className="text-green-300 text-sm leading-relaxed">
                       {experience.content}
                     </p>
                   </div>

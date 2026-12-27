@@ -1036,16 +1036,32 @@ html.theme-transitioning::after {
   /* White-theme ambient background */
   body {
     background:
-      radial-gradient(circle at 8% 8%, rgba(224, 231, 255, 0.72), transparent 25rem),
-      radial-gradient(circle at 92% 18%, rgba(236, 233, 255, 0.65), transparent 23rem),
-      radial-gradient(circle at 50% 90%, rgba(207, 250, 254, 0.42), transparent 28rem),
+      radial-gradient(
+        circle at 8% 8%,
+        rgba(224, 231, 255, 0.72),
+        transparent 25rem
+      ),
+      radial-gradient(
+        circle at 92% 18%,
+        rgba(236, 233, 255, 0.65),
+        transparent 23rem
+      ),
+      radial-gradient(
+        circle at 50% 90%,
+        rgba(207, 250, 254, 0.42),
+        transparent 28rem
+      ),
       #ffffff !important;
   }
 
   .animated-gradient {
     display: block !important;
-    background:
-      linear-gradient(135deg, rgba(248, 250, 252, 0.86), rgba(238, 242, 255, 0.72) 48%, rgba(255, 255, 255, 0.9)) !important;
+    background: linear-gradient(
+      135deg,
+      rgba(248, 250, 252, 0.86),
+      rgba(238, 242, 255, 0.72) 48%,
+      rgba(255, 255, 255, 0.9)
+    ) !important;
     opacity: 0.78;
   }
 
@@ -1056,7 +1072,11 @@ html.theme-transitioning::after {
       linear-gradient(90deg, rgba(99, 102, 241, 0.045) 1px, transparent 1px) !important;
     background-size: 56px 56px;
     mask-image: radial-gradient(ellipse at center, black 15%, transparent 78%);
-    -webkit-mask-image: radial-gradient(ellipse at center, black 15%, transparent 78%);
+    -webkit-mask-image: radial-gradient(
+      ellipse at center,
+      black 15%,
+      transparent 78%
+    );
   }
 
   .animated-gradient::after {
@@ -1076,23 +1096,43 @@ html.theme-transitioning::after {
   }
 
   .bg-orb-1 {
-    background: radial-gradient(circle, rgba(129, 140, 248, 0.2), transparent 70%) !important;
+    background: radial-gradient(
+      circle,
+      rgba(129, 140, 248, 0.2),
+      transparent 70%
+    ) !important;
   }
 
   .bg-orb-2 {
-    background: radial-gradient(circle, rgba(192, 132, 252, 0.16), transparent 70%) !important;
+    background: radial-gradient(
+      circle,
+      rgba(192, 132, 252, 0.16),
+      transparent 70%
+    ) !important;
   }
 
   .bg-orb-3 {
-    background: radial-gradient(circle, rgba(103, 232, 249, 0.13), transparent 70%) !important;
+    background: radial-gradient(
+      circle,
+      rgba(103, 232, 249, 0.13),
+      transparent 70%
+    ) !important;
   }
 
   .bg-orb-4 {
-    background: radial-gradient(circle, rgba(251, 191, 36, 0.08), transparent 70%) !important;
+    background: radial-gradient(
+      circle,
+      rgba(251, 191, 36, 0.08),
+      transparent 70%
+    ) !important;
   }
 
   .bg-orb-5 {
-    background: radial-gradient(circle, rgba(165, 180, 252, 0.15), transparent 70%) !important;
+    background: radial-gradient(
+      circle,
+      rgba(165, 180, 252, 0.15),
+      transparent 70%
+    ) !important;
   }
 
   .bg-stars {
@@ -1124,15 +1164,32 @@ html.theme-transitioning::after {
   /* Final white-theme background treatment */
   body {
     background:
-      radial-gradient(circle at 8% 8%, rgba(224, 231, 255, 0.72), transparent 25rem),
-      radial-gradient(circle at 92% 18%, rgba(236, 233, 255, 0.65), transparent 23rem),
-      radial-gradient(circle at 50% 90%, rgba(207, 250, 254, 0.42), transparent 28rem),
+      radial-gradient(
+        circle at 8% 8%,
+        rgba(224, 231, 255, 0.72),
+        transparent 25rem
+      ),
+      radial-gradient(
+        circle at 92% 18%,
+        rgba(236, 233, 255, 0.65),
+        transparent 23rem
+      ),
+      radial-gradient(
+        circle at 50% 90%,
+        rgba(207, 250, 254, 0.42),
+        transparent 28rem
+      ),
       #ffffff !important;
   }
 
   .animated-gradient {
     display: block !important;
-    background: linear-gradient(135deg, rgba(248, 250, 252, 0.86), rgba(238, 242, 255, 0.72) 48%, rgba(255, 255, 255, 0.9)) !important;
+    background: linear-gradient(
+      135deg,
+      rgba(248, 250, 252, 0.86),
+      rgba(238, 242, 255, 0.72) 48%,
+      rgba(255, 255, 255, 0.9)
+    ) !important;
     opacity: 0.78;
   }
 
@@ -1143,14 +1200,23 @@ html.theme-transitioning::after {
       linear-gradient(90deg, rgba(99, 102, 241, 0.045) 1px, transparent 1px) !important;
     background-size: 56px 56px;
     mask-image: radial-gradient(ellipse at center, black 15%, transparent 78%);
-    -webkit-mask-image: radial-gradient(ellipse at center, black 15%, transparent 78%);
+    -webkit-mask-image: radial-gradient(
+      ellipse at center,
+      black 15%,
+      transparent 78%
+    );
   }
 
   .animated-gradient::after {
     display: block !important;
     width: 52rem;
     height: 52rem;
-    background: radial-gradient(circle, rgba(129, 140, 248, 0.12), rgba(196, 181, 253, 0.06) 38%, transparent 70%) !important;
+    background: radial-gradient(
+      circle,
+      rgba(129, 140, 248, 0.12),
+      rgba(196, 181, 253, 0.06) 38%,
+      transparent 70%
+    ) !important;
   }
 
   .animated-gradient > div {
@@ -1158,23 +1224,43 @@ html.theme-transitioning::after {
   }
 
   .bg-orb-1 {
-    background: radial-gradient(circle, rgba(129, 140, 248, 0.2), transparent 70%) !important;
+    background: radial-gradient(
+      circle,
+      rgba(129, 140, 248, 0.2),
+      transparent 70%
+    ) !important;
   }
 
   .bg-orb-2 {
-    background: radial-gradient(circle, rgba(192, 132, 252, 0.16), transparent 70%) !important;
+    background: radial-gradient(
+      circle,
+      rgba(192, 132, 252, 0.16),
+      transparent 70%
+    ) !important;
   }
 
   .bg-orb-3 {
-    background: radial-gradient(circle, rgba(103, 232, 249, 0.13), transparent 70%) !important;
+    background: radial-gradient(
+      circle,
+      rgba(103, 232, 249, 0.13),
+      transparent 70%
+    ) !important;
   }
 
   .bg-orb-4 {
-    background: radial-gradient(circle, rgba(251, 191, 36, 0.08), transparent 70%) !important;
+    background: radial-gradient(
+      circle,
+      rgba(251, 191, 36, 0.08),
+      transparent 70%
+    ) !important;
   }
 
   .bg-orb-5 {
-    background: radial-gradient(circle, rgba(165, 180, 252, 0.15), transparent 70%) !important;
+    background: radial-gradient(
+      circle,
+      rgba(165, 180, 252, 0.15),
+      transparent 70%
+    ) !important;
   }
 
   .bg-stars {
@@ -1227,7 +1313,9 @@ html.theme-transitioning::after {
   box-shadow:
     0 0 0 2px #c7d2fe,
     0 16px 34px rgba(79, 70, 229, 0.18) !important;
-  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
 }
 
 .hero-profile-frame::after {
@@ -1634,7 +1722,10 @@ html:not(.dark) .chatbot-shell .chatbot-header p {
   color: #64748b !important;
   font-size: 0.78rem;
   font-weight: 700;
-  transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+  transition:
+    color 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .footer-link:hover {
@@ -1703,7 +1794,10 @@ html:not(.dark) .chatbot-shell .chatbot-header p {
   border-radius: 1.1rem;
   background: #ffffff;
   box-shadow: 0 8px 20px rgba(30, 41, 59, 0.05);
-  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
 }
 
 .about-stats-grid {
@@ -1840,7 +1934,12 @@ html:not(.dark) .chatbot-launcher-icon {
 }
 
 .chatbot-shell .chatbot-body {
-  background: linear-gradient(180deg, #fff8f8 0%, #fff1f2 54%, #ffe4e6 100%) !important;
+  background: linear-gradient(
+    180deg,
+    #fff8f8 0%,
+    #fff1f2 54%,
+    #ffe4e6 100%
+  ) !important;
 }
 
 .chatbot-shell .chatbot-assistant-message {
@@ -1959,7 +2058,11 @@ html:not(.dark) .chatbot-launcher-icon {
   padding: 1.25rem;
   border: 1px solid rgba(99, 102, 241, 0.15);
   border-radius: 1.5rem;
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(238, 242, 255, 0.78));
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.96),
+    rgba(238, 242, 255, 0.78)
+  );
   box-shadow: 0 14px 35px rgba(49, 46, 129, 0.07);
 }
 
@@ -2843,12 +2946,12 @@ html.dark .project-card .bg-gray-50 {
   border: 1px solid #c7d2fe;
   border-radius: 0.6rem;
   background: #ffffff;
-  color: #64748b !important;
+  color: #006400 !important;
   font-weight: 600;
 }
 
 .experience-panel .experience-content > p:last-child {
-  color: #475569 !important;
+  color: #0000ff !important;
   line-height: 1.8;
 }
 
@@ -2859,7 +2962,9 @@ html.dark .project-card .bg-gray-50 {
   box-shadow:
     0 14px 28px rgba(120, 87, 14, 0.12),
     inset 0 0 0 4px rgba(232, 198, 106, 0.14);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 .experience-panel .experience-certificate-frame::before {
@@ -3043,7 +3148,10 @@ html.dark .education-badge {
   border-radius: 1.15rem;
   background: linear-gradient(145deg, #ffffff, #f8faff);
   box-shadow: 0 8px 20px rgba(30, 41, 59, 0.05);
-  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
 }
 
 .education-grid .education-item:hover {
@@ -3599,7 +3707,8 @@ html.dark #contact textarea {
   border-radius: 1.15rem;
   background:
     linear-gradient(#ffffff, #ffffff) padding-box,
-    linear-gradient(135deg, #f8d477 0%, #a855f7 38%, #6366f1 68%, #22d3ee 100%) border-box;
+    linear-gradient(135deg, #f8d477 0%, #a855f7 38%, #6366f1 68%, #22d3ee 100%)
+      border-box;
   box-shadow:
     0 0 0 1px rgba(255, 255, 255, 0.65),
     0 0 0 6px rgba(99, 102, 241, 0.16),
@@ -3719,160 +3828,162 @@ html.dark #contact textarea {
 }
 
 /* Project showcase cards */
+.projects-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.projects-grid .project-card {
+  display: flex !important;
+  min-height: 100%;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #e0e7ff !important;
+  border-radius: 1.35rem;
+  background: #ffffff !important;
+  box-shadow: 0 12px 30px rgba(30, 41, 59, 0.07) !important;
+  transition: border-color 0.3s ease;
+}
+
+.projects-grid .project-card:hover {
+  border-color: #a5b4fc !important;
+  box-shadow: 0 20px 38px rgba(79, 70, 229, 0.14) !important;
+}
+
+.projects-grid .work-card-media,
+.projects-grid .work-card-media img,
+.projects-grid .project-card:first-child > .work-card-media,
+.projects-grid .project-card:first-child > .work-card-media img {
+  height: 15rem !important;
+  min-height: 15rem !important;
+}
+
+.projects-grid .work-card-media {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 0;
+  background: #eef2ff;
+}
+
+.projects-grid .work-card-media::after {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: inherit;
+  content: "";
+  pointer-events: none;
+}
+
+.projects-grid .work-card-media img {
+  object-fit: cover !important;
+  object-position: center;
+  transition:
+    transform 0.55s ease,
+    filter 0.55s ease;
+}
+
+.projects-grid .project-card:hover .work-card-media img {
+  filter: saturate(1.08);
+  transform: scale(1.06);
+}
+
+.projects-grid .project-image-overlay {
+  z-index: 1;
+}
+
+.projects-grid .project-number {
+  top: 1rem;
+  left: 1rem;
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 0.75rem;
+  background: rgba(30, 27, 75, 0.72);
+  backdrop-filter: blur(8px);
+}
+
+.projects-grid .work-card-body,
+.projects-grid .project-card:first-child > .work-card-body {
+  display: flex !important;
+  flex: 1;
+  padding: 1.5rem !important;
+}
+
+.projects-grid .project-category {
+  width: fit-content;
+  margin-bottom: 0.65rem;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid #c7d2fe;
+  border-radius: 999px;
+  background: #eef2ff;
+  color: #4f46e5 !important;
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+}
+
+.projects-grid .project-card h3 {
+  margin-bottom: 0.7rem !important;
+  color: #1e1b4b !important;
+  font-size: 1.35rem;
+}
+
+.projects-grid .project-card p {
+  color: #64748b !important;
+  font-size: 0.88rem !important;
+  line-height: 1.7 !important;
+}
+
+.projects-grid .project-tech {
+  border-color: #e0e7ff;
+  background: #f8fafc;
+  color: #475569 !important;
+}
+
+.projects-grid .work-card-actions {
+  gap: 0.65rem;
+}
+
+.projects-grid .work-card-actions a {
+  min-height: 2.65rem;
+  border-radius: 0.7rem;
+  font-size: 0.78rem;
+}
+
+.projects-grid .project-live-link {
+  background: linear-gradient(135deg, #6366f1, #7c3aed) !important;
+  box-shadow: 0 6px 14px rgba(99, 102, 241, 0.2);
+}
+
+.projects-grid .project-github-link {
+  border-color: #cbd5e1 !important;
+  color: #475569 !important;
+}
+
+.projects-grid .project-github-link:hover {
+  border-color: #a5b4fc !important;
+  background: #eef2ff !important;
+  color: #4338ca !important;
+}
+
+@media (max-width: 767px) {
   .projects-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.5rem;
-  }
-
-  .projects-grid .project-card {
-    display: flex !important;
-    min-height: 100%;
-    flex-direction: column;
-    overflow: hidden;
-    border: 1px solid #e0e7ff !important;
-    border-radius: 1.35rem;
-    background: #ffffff !important;
-    box-shadow: 0 12px 30px rgba(30, 41, 59, 0.07) !important;
-    transition: border-color 0.3s ease;
-  }
-
-  .projects-grid .project-card:hover {
-    border-color: #a5b4fc !important;
-    box-shadow: 0 20px 38px rgba(79, 70, 229, 0.14) !important;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
   }
 
   .projects-grid .work-card-media,
   .projects-grid .work-card-media img,
   .projects-grid .project-card:first-child > .work-card-media,
   .projects-grid .project-card:first-child > .work-card-media img {
-    height: 15rem !important;
-    min-height: 15rem !important;
-  }
-
-  .projects-grid .work-card-media {
-    position: relative;
-    overflow: hidden;
-    border-bottom: 0;
-    background: #eef2ff;
-  }
-
-  .projects-grid .work-card-media::after {
-    position: absolute;
-    inset: 0;
-    border: 1px solid rgba(255, 255, 255, 0.45);
-    border-radius: inherit;
-    content: "";
-    pointer-events: none;
-  }
-
-  .projects-grid .work-card-media img {
-    object-fit: cover !important;
-    object-position: center;
-    transition: transform 0.55s ease, filter 0.55s ease;
-  }
-
-  .projects-grid .project-card:hover .work-card-media img {
-    filter: saturate(1.08);
-    transform: scale(1.06);
-  }
-
-  .projects-grid .project-image-overlay {
-    z-index: 1;
-  }
-
-  .projects-grid .project-number {
-    top: 1rem;
-    left: 1rem;
-    width: 2.4rem;
-    height: 2.4rem;
-    border: 1px solid rgba(255, 255, 255, 0.5);
-    border-radius: 0.75rem;
-    background: rgba(30, 27, 75, 0.72);
-    backdrop-filter: blur(8px);
+    height: 13.5rem !important;
+    min-height: 13.5rem !important;
   }
 
   .projects-grid .work-card-body,
   .projects-grid .project-card:first-child > .work-card-body {
-    display: flex !important;
-    flex: 1;
-    padding: 1.5rem !important;
+    padding: 1.25rem !important;
   }
-
-  .projects-grid .project-category {
-    width: fit-content;
-    margin-bottom: 0.65rem;
-    padding: 0.35rem 0.7rem;
-    border: 1px solid #c7d2fe;
-    border-radius: 999px;
-    background: #eef2ff;
-    color: #4f46e5 !important;
-    font-size: 0.65rem;
-    letter-spacing: 0.12em;
-  }
-
-  .projects-grid .project-card h3 {
-    margin-bottom: 0.7rem !important;
-    color: #1e1b4b !important;
-    font-size: 1.35rem;
-  }
-
-  .projects-grid .project-card p {
-    color: #64748b !important;
-    font-size: 0.88rem !important;
-    line-height: 1.7 !important;
-  }
-
-  .projects-grid .project-tech {
-    border-color: #e0e7ff;
-    background: #f8fafc;
-    color: #475569 !important;
-  }
-
-  .projects-grid .work-card-actions {
-    gap: 0.65rem;
-  }
-
-  .projects-grid .work-card-actions a {
-    min-height: 2.65rem;
-    border-radius: 0.7rem;
-    font-size: 0.78rem;
-  }
-
-  .projects-grid .project-live-link {
-    background: linear-gradient(135deg, #6366f1, #7c3aed) !important;
-    box-shadow: 0 6px 14px rgba(99, 102, 241, 0.2);
-  }
-
-  .projects-grid .project-github-link {
-    border-color: #cbd5e1 !important;
-    color: #475569 !important;
-  }
-
-  .projects-grid .project-github-link:hover {
-    border-color: #a5b4fc !important;
-    background: #eef2ff !important;
-    color: #4338ca !important;
-  }
-
-  @media (max-width: 767px) {
-    .projects-grid {
-      grid-template-columns: 1fr;
-      gap: 1.25rem;
-    }
-
-    .projects-grid .work-card-media,
-    .projects-grid .work-card-media img,
-    .projects-grid .project-card:first-child > .work-card-media,
-    .projects-grid .project-card:first-child > .work-card-media img {
-      height: 13.5rem !important;
-      min-height: 13.5rem !important;
-    }
-
-    .projects-grid .work-card-body,
-    .projects-grid .project-card:first-child > .work-card-body {
-      padding: 1.25rem !important;
-    }
-  }
+}
 @media (prefers-reduced-motion: no-preference) {
   section img,
   footer img {
@@ -3968,15 +4079,32 @@ html.dark #contact textarea {
 /* Final white-theme background treatment */
 body {
   background:
-    radial-gradient(ellipse at 8% 8%, rgba(251, 113, 133, 0.24), transparent 28rem),
-    radial-gradient(ellipse at 92% 17%, rgba(244, 114, 182, 0.18), transparent 26rem),
-    radial-gradient(ellipse at 76% 82%, rgba(251, 146, 60, 0.14), transparent 32rem),
+    radial-gradient(
+      ellipse at 8% 8%,
+      rgba(251, 113, 133, 0.24),
+      transparent 28rem
+    ),
+    radial-gradient(
+      ellipse at 92% 17%,
+      rgba(244, 114, 182, 0.18),
+      transparent 26rem
+    ),
+    radial-gradient(
+      ellipse at 76% 82%,
+      rgba(251, 146, 60, 0.14),
+      transparent 32rem
+    ),
     linear-gradient(135deg, #fff8f8 0%, #ffffff 46%, #fff1f2 100%) !important;
 }
 
 .animated-gradient {
   display: block !important;
-  background: linear-gradient(135deg, rgba(255, 241, 242, 0.55), rgba(255, 247, 237, 0.42) 48%, rgba(255, 255, 255, 0.58)) !important;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 241, 242, 0.55),
+    rgba(255, 247, 237, 0.42) 48%,
+    rgba(255, 255, 255, 0.58)
+  ) !important;
   opacity: 0.82;
 }
 
@@ -3987,14 +4115,23 @@ body {
     linear-gradient(90deg, rgba(190, 18, 60, 0.035) 1px, transparent 1px) !important;
   background-size: 56px 56px;
   mask-image: radial-gradient(ellipse at center, black 15%, transparent 78%);
-  -webkit-mask-image: radial-gradient(ellipse at center, black 15%, transparent 78%);
+  -webkit-mask-image: radial-gradient(
+    ellipse at center,
+    black 15%,
+    transparent 78%
+  );
 }
 
 .animated-gradient::after {
   display: block !important;
   width: 52rem;
   height: 52rem;
-  background: radial-gradient(circle, rgba(251, 113, 133, 0.16), rgba(244, 114, 182, 0.08) 38%, transparent 70%) !important;
+  background: radial-gradient(
+    circle,
+    rgba(251, 113, 133, 0.16),
+    rgba(244, 114, 182, 0.08) 38%,
+    transparent 70%
+  ) !important;
 }
 
 .animated-gradient > div {
@@ -4002,23 +4139,43 @@ body {
 }
 
 .bg-orb-1 {
-  background: radial-gradient(circle, rgba(251, 113, 133, 0.22), transparent 70%) !important;
+  background: radial-gradient(
+    circle,
+    rgba(251, 113, 133, 0.22),
+    transparent 70%
+  ) !important;
 }
 
 .bg-orb-2 {
-  background: radial-gradient(circle, rgba(244, 114, 182, 0.18), transparent 70%) !important;
+  background: radial-gradient(
+    circle,
+    rgba(244, 114, 182, 0.18),
+    transparent 70%
+  ) !important;
 }
 
 .bg-orb-3 {
-  background: radial-gradient(circle, rgba(251, 146, 60, 0.14), transparent 70%) !important;
+  background: radial-gradient(
+    circle,
+    rgba(251, 146, 60, 0.14),
+    transparent 70%
+  ) !important;
 }
 
 .bg-orb-4 {
-  background: radial-gradient(circle, rgba(225, 29, 72, 0.11), transparent 70%) !important;
+  background: radial-gradient(
+    circle,
+    rgba(225, 29, 72, 0.11),
+    transparent 70%
+  ) !important;
 }
 
 .bg-orb-5 {
-  background: radial-gradient(circle, rgba(253, 186, 116, 0.16), transparent 70%) !important;
+  background: radial-gradient(
+    circle,
+    rgba(253, 186, 116, 0.16),
+    transparent 70%
+  ) !important;
 }
 
 .bg-stars {
@@ -4028,4 +4185,575 @@ body {
 section[id],
 footer {
   background: transparent !important;
+}
+
+/* Final dark aurora background */
+body {
+  color: #e2e8f0 !important;
+  background:
+    radial-gradient(ellipse at 12% 8%, rgba(99, 102, 241, 0.2), transparent 30rem),
+    radial-gradient(ellipse at 88% 28%, rgba(20, 184, 166, 0.16), transparent 32rem),
+    radial-gradient(ellipse at 52% 92%, rgba(79, 70, 229, 0.13), transparent 36rem),
+    linear-gradient(135deg, #080b18 0%, #0b1122 52%, #07151c 100%) !important;
+  background-attachment: fixed;
+}
+
+.animated-gradient {
+  background: linear-gradient(135deg, #080b18, #0b1122 52%, #07151c) !important;
+  opacity: 1;
+}
+
+.animated-gradient::before {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(191, 219, 254, 0.16) 1px, transparent 1.5px),
+    linear-gradient(rgba(165, 180, 252, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(165, 180, 252, 0.055) 1px, transparent 1px) !important;
+  background-size: 30px 30px, 64px 64px, 64px 64px;
+  mask-image: radial-gradient(ellipse at center, black 18%, transparent 88%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black 18%, transparent 88%);
+}
+
+.animated-gradient::after {
+  background: radial-gradient(
+    circle,
+    rgba(99, 102, 241, 0.14),
+    rgba(20, 184, 166, 0.07) 42%,
+    transparent 72%
+  ) !important;
+}
+
+.bg-orb-1 {
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.2), transparent 70%) !important;
+}
+
+.bg-orb-2 {
+  background: radial-gradient(circle, rgba(20, 184, 166, 0.16), transparent 70%) !important;
+}
+
+.bg-orb-3 {
+  background: radial-gradient(circle, rgba(129, 140, 248, 0.13), transparent 70%) !important;
+}
+
+.bg-orb-4 {
+  background: radial-gradient(circle, rgba(45, 212, 191, 0.1), transparent 70%) !important;
+}
+
+.bg-orb-5 {
+  background: radial-gradient(circle, rgba(79, 70, 229, 0.14), transparent 70%) !important;
+}
+
+.bg-stars {
+  opacity: 0.22;
+}
+
+.section-label,
+.section-heading,
+.section-subtitle,
+.hero-title-line,
+.hero-role,
+.hero-tagline {
+  color: #e2e8f0 !important;
+}
+
+.section-heading .gradient-text {
+  color: #a5b4fc !important;
+  -webkit-text-fill-color: #a5b4fc !important;
+}
+
+#contact .section-label,
+#contact .contact-heading,
+#contact .section-subtitle {
+  color: #e2e8f0 !important;
+  -webkit-text-fill-color: #e2e8f0 !important;
+}
+
+#contact .contact-heading .gradient-text {
+  color: #a5b4fc !important;
+  -webkit-text-fill-color: #a5b4fc !important;
+}
+
+.footer-brand,
+.footer-copy,
+.footer-link {
+  color: #cbd5e1 !important;
+}
+
+/* Final text and panel contrast for the aurora background */
+.brand-name,
+.footer-brand strong {
+  color: #f8fafc !important;
+}
+
+.hero-content h1 {
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #f8fafc !important;
+}
+
+.hero-title-line {
+  color: #f8fafc !important;
+  text-shadow: 0 0 32px rgba(165, 180, 252, 0.24);
+}
+
+.hero-content .hero-role {
+  color: #e2e8f0 !important;
+}
+
+.hero-content .hero-tagline {
+  color: #cbd5e1 !important;
+}
+
+.hero-kicker {
+  border-color: rgba(165, 180, 252, 0.26) !important;
+  background: rgba(99, 102, 241, 0.14) !important;
+  color: #c7d2fe !important;
+}
+
+.hero-social-links {
+  border-color: rgba(148, 163, 184, 0.2) !important;
+  background: rgba(15, 23, 42, 0.58) !important;
+}
+
+.hero-social-github,
+.hero-social-linkedin,
+.hero-social-email {
+  color: #e2e8f0 !important;
+}
+
+main .glass-card,
+main .project-card,
+main .certificate-card {
+  border-color: rgba(148, 163, 184, 0.2) !important;
+  background: rgba(15, 23, 42, 0.82) !important;
+  box-shadow:
+    0 18px 42px rgba(2, 6, 23, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.035) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+#contact .glass-card {
+  border-color: rgba(148, 163, 184, 0.2) !important;
+  background: rgba(15, 23, 42, 0.86) !important;
+}
+
+main .glass-card h3,
+main .glass-card h4,
+main .service-card h3,
+main .project-card h3,
+main .certificate-card-body h3 {
+  color: #f1f5f9 !important;
+}
+
+main .glass-card p,
+main .service-card p,
+main .project-card p,
+main .certificate-card-body p {
+  color: #cbd5e1 !important;
+}
+
+.skill-section-panel {
+  border: 1px solid rgba(148, 163, 184, 0.2) !important;
+  background: rgba(15, 23, 42, 0.82) !important;
+  box-shadow: 0 18px 42px rgba(2, 6, 23, 0.28) !important;
+}
+
+.skill-section-panel .skill-section-heading h3,
+.skill-section-panel .skill-section-description,
+.skill-section-panel .skill-card > span {
+  color: #e2e8f0 !important;
+}
+
+.skill-section-panel .skill-card,
+.skill-section-panel .skill-card:hover {
+  border-color: rgba(148, 163, 184, 0.18) !important;
+  background: rgba(30, 41, 59, 0.78) !important;
+  box-shadow: 0 8px 20px rgba(2, 6, 23, 0.18) !important;
+}
+
+.skill-section-panel .skill-icon {
+  background: rgba(99, 102, 241, 0.16) !important;
+  border-color: rgba(165, 180, 252, 0.24) !important;
+}
+
+.skill-section-panel .skill-card:hover > span {
+  color: #c7d2fe !important;
+}
+
+.projects-grid .project-card {
+  border-color: rgba(148, 163, 184, 0.2) !important;
+  background: rgba(15, 23, 42, 0.82) !important;
+}
+
+.projects-grid .project-tech {
+  border-color: rgba(148, 163, 184, 0.2) !important;
+  background: rgba(30, 41, 59, 0.8) !important;
+  color: #dbeafe !important;
+}
+
+.projects-grid .project-category {
+  border-color: rgba(165, 180, 252, 0.28) !important;
+  background: rgba(99, 102, 241, 0.16) !important;
+  color: #c7d2fe !important;
+}
+
+.projects-grid .project-github-link {
+  border-color: rgba(148, 163, 184, 0.28) !important;
+  color: #e2e8f0 !important;
+}
+
+.projects-grid .project-github-link:hover {
+  background: rgba(99, 102, 241, 0.18) !important;
+  color: #ffffff !important;
+}
+
+.experience-panel .journey-panel-heading,
+.education-panel .journey-panel-heading {
+  border-color: rgba(148, 163, 184, 0.2) !important;
+}
+
+.experience-panel .journey-panel-heading h3,
+.education-panel .journey-panel-heading h3,
+.experience-panel .experience-content h4,
+.education-panel .education-content h4,
+.achievement-frame .certificate-card-body h3 {
+  color: #f1f5f9 !important;
+}
+
+.experience-panel .journey-panel-heading p,
+.experience-panel .experience-content > p:last-child,
+.education-panel .journey-panel-heading p,
+.education-panel .education-content p,
+.achievement-frame .certificate-card-body p {
+  color: #cbd5e1 !important;
+}
+
+#experience .experience-content > p:last-child {
+  color: #86efac !important;
+}
+
+.experience-panel .experience-duration,
+.education-panel .education-badge {
+  border-color: rgba(45, 212, 191, 0.28) !important;
+  background: rgba(20, 184, 166, 0.12) !important;
+  color: #99f6e4 !important;
+}
+
+#contact .glass-card h3,
+#contact .glass-card p,
+#contact .glass-card label,
+#contact .glass-card a {
+  color: #e2e8f0 !important;
+  -webkit-text-fill-color: #e2e8f0 !important;
+}
+
+#contact .glass-card input,
+#contact .glass-card textarea {
+  border-color: rgba(148, 163, 184, 0.24) !important;
+  background: rgba(2, 6, 23, 0.42) !important;
+  color: #f8fafc !important;
+  -webkit-text-fill-color: #f8fafc !important;
+}
+
+#contact .glass-card input::placeholder,
+#contact .glass-card textarea::placeholder {
+  color: #94a3b8 !important;
+  -webkit-text-fill-color: #94a3b8 !important;
+}
+
+#contact .contact-social {
+  border-color: rgba(148, 163, 184, 0.2) !important;
+  background: rgba(30, 41, 59, 0.8) !important;
+  color: #e2e8f0 !important;
+}
+
+.hero-content .hero-kicker {
+  color: #c7d2fe !important;
+  -webkit-text-fill-color: #c7d2fe !important;
+}
+
+.projects-grid .project-card h3 {
+  color: #f1f5f9 !important;
+}
+
+.projects-grid .project-card p {
+  color: #86efac !important;
+  -webkit-text-fill-color: #86efac !important;
+}
+
+.chatbot-shell .chatbot-project-description {
+  color: #86efac !important;
+  -webkit-text-fill-color: #86efac !important;
+}
+
+nav.glass {
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16) !important;
+  background: rgba(8, 11, 24, 0.88) !important;
+  box-shadow: 0 12px 32px rgba(2, 6, 23, 0.28) !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.nav-pill {
+  border-color: rgba(148, 163, 184, 0.18) !important;
+  background: rgba(15, 23, 42, 0.78) !important;
+  box-shadow: 0 12px 30px rgba(2, 6, 23, 0.24) !important;
+}
+
+nav .nav-pill a {
+  color: #cbd5e1 !important;
+}
+
+nav .nav-pill a:hover,
+nav .nav-pill a.bg-white\/10 {
+  background: rgba(129, 140, 248, 0.18) !important;
+  color: #ffffff !important;
+}
+
+nav [style] {
+  border-color: rgba(148, 163, 184, 0.18) !important;
+  background: rgba(8, 11, 24, 0.96) !important;
+  backdrop-filter: blur(18px) !important;
+}
+
+nav [style] button {
+  color: #cbd5e1 !important;
+}
+
+footer.portfolio-footer {
+  border-top: 1px solid rgba(148, 163, 184, 0.16) !important;
+  background: linear-gradient(
+    180deg,
+    rgba(8, 11, 24, 0.94),
+    rgba(7, 21, 28, 0.98)
+  ) !important;
+  color: #cbd5e1 !important;
+}
+
+footer .footer-main {
+  border-color: rgba(148, 163, 184, 0.18) !important;
+  background: rgba(15, 23, 42, 0.72) !important;
+  box-shadow: 0 16px 36px rgba(2, 6, 23, 0.22) !important;
+}
+
+footer .footer-link {
+  color: #cbd5e1 !important;
+}
+
+footer .footer-link:hover {
+  border-color: rgba(129, 140, 248, 0.32) !important;
+  background: rgba(99, 102, 241, 0.16) !important;
+  color: #ffffff !important;
+}
+
+footer .footer-copy {
+  color: #94a3b8 !important;
+}
+
+nav .brand-mark {
+  color: #f8fafc !important;
+}
+
+#about .about-copy {
+  color: #cbd5e1 !important;
+}
+
+#about .gradient-text {
+  color: #a5b4fc !important;
+  -webkit-text-fill-color: #a5b4fc !important;
+}
+
+#about .about-copy {
+  border-left-color: #818cf8 !important;
+  background: linear-gradient(
+    135deg,
+    rgba(15, 23, 42, 0.88),
+    rgba(17, 24, 39, 0.76)
+  ) !important;
+  color: #dbeafe !important;
+  box-shadow: 0 16px 36px rgba(2, 6, 23, 0.2);
+}
+
+#about .about-stat-card {
+  border-color: rgba(148, 163, 184, 0.2) !important;
+  background: rgba(15, 23, 42, 0.82) !important;
+  box-shadow: 0 12px 28px rgba(2, 6, 23, 0.22) !important;
+}
+
+#about .about-stat-card p:last-child {
+  color: #cbd5e1 !important;
+}
+
+#about .about-stat-icon {
+  border-color: rgba(165, 180, 252, 0.22) !important;
+  background: rgba(99, 102, 241, 0.16) !important;
+}
+
+#about .about-stat-icon svg {
+  color: #a5b4fc !important;
+}
+
+.services-grid .service-number,
+.services-grid .service-arrow {
+  color: #a5b4fc !important;
+}
+
+#experience .experience-content .text-primary {
+  color: #a5b4fc !important;
+}
+
+.services-grid .service-card:hover h3 {
+  color: #a5b4fc !important;
+  -webkit-text-fill-color: #a5b4fc !important;
+}
+
+.services-grid .service-icon,
+#contact .contact-info-icon,
+.experience-panel .experience-icon,
+.education-panel .education-icon {
+  border-color: rgba(165, 180, 252, 0.24) !important;
+  background: rgba(99, 102, 241, 0.16) !important;
+  box-shadow: 0 8px 20px rgba(2, 6, 23, 0.22) !important;
+}
+
+.experience-panel .experience-highlight {
+  border-color: rgba(148, 163, 184, 0.18) !important;
+  border-left-color: #818cf8 !important;
+  background: linear-gradient(
+    135deg,
+    rgba(30, 41, 59, 0.78),
+    rgba(15, 23, 42, 0.72)
+  ) !important;
+}
+
+.experience-panel .certificate-preview {
+  border-color: rgba(148, 163, 184, 0.2) !important;
+  background: rgba(30, 41, 59, 0.68) !important;
+}
+
+.education-panel .education-grid .education-item,
+.education-panel .education-degree-card {
+  border-color: rgba(148, 163, 184, 0.2) !important;
+  background: rgba(30, 41, 59, 0.78) !important;
+  box-shadow: 0 12px 28px rgba(2, 6, 23, 0.22) !important;
+}
+
+.education-panel .education-grid .education-item:hover {
+  border-color: rgba(129, 140, 248, 0.5) !important;
+  background: rgba(30, 41, 59, 0.92) !important;
+}
+
+#about .about-copy {
+  color: #86efac !important;
+  -webkit-text-fill-color: #86efac !important;
+}
+
+#certificates .certificate-card-body h3,
+#certificate-modal-title {
+  color: #86efac !important;
+  -webkit-text-fill-color: #86efac !important;
+}
+
+#services .service-card h3,
+#services .service-card:hover h3 {
+  color: #86efac !important;
+  -webkit-text-fill-color: #86efac !important;
+}
+
+#contact .contact-info-card a[href^="mailto:"] {
+  color: #86efac !important;
+  -webkit-text-fill-color: #86efac !important;
+}
+
+.education-panel .education-grid .education-item::after {
+  background: rgba(99, 102, 241, 0.16) !important;
+}
+
+.service-icon svg,
+.journey-icon svg,
+#contact .contact-info-icon svg {
+  color: #a5b4fc !important;
+}
+
+.education-index {
+  color: #c7d2fe !important;
+}
+
+.projects-grid .project-live-link {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+.projects-grid .project-image-overlay span {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+html:not(.dark) #contact .contact-heading {
+  color: #e2e8f0 !important;
+  -webkit-text-fill-color: #e2e8f0 !important;
+}
+
+html:not(.dark) #contact .contact-heading .gradient-text {
+  color: #a5b4fc !important;
+  -webkit-text-fill-color: #a5b4fc !important;
+}
+
+footer .footer-brand .text-secondary {
+  color: #fda4af !important;
+}
+
+html.dark .glass-card:hover,
+html:not(.dark) .glass-card:hover,
+.projects-grid .project-card:hover,
+main .certificate-card:hover,
+.skill-section-panel .skill-card:hover,
+#about .about-stat-card:hover,
+.education-panel .education-grid .education-item:hover,
+.education-panel .education-degree-card:hover,
+.experience-panel .experience-highlight:hover,
+.experience-panel .certificate-preview:hover,
+.chatbot-shell .chatbot-project-card:hover,
+#contact .contact-social:hover {
+  border-color: rgba(74, 222, 128, 0.78) !important;
+  box-shadow:
+    0 0 0 1px rgba(74, 222, 128, 0.16),
+    0 0 26px rgba(34, 197, 94, 0.22) !important;
+}
+
+#education .education-dot {
+  background: #4ade80 !important;
+  box-shadow:
+    0 0 0 4px rgba(74, 222, 128, 0.18),
+    0 0 16px rgba(34, 197, 94, 0.48) !important;
+}
+
+.experience-panel .experience-certificate-frame:hover,
+.experience-panel .experience-certificate-frame:focus-visible {
+  border-color: #4ade80 !important;
+  outline: 2px solid rgba(74, 222, 128, 0.72);
+  outline-offset: 3px;
+  box-shadow:
+    0 0 0 4px rgba(74, 222, 128, 0.18),
+    0 0 24px rgba(34, 197, 94, 0.42) !important;
+}
+
+.experience-panel .experience-certificate-action {
+  border-color: rgba(134, 239, 172, 0.72) !important;
+  background: rgba(20, 83, 45, 0.9) !important;
+  color: #dcfce7 !important;
+  box-shadow: 0 0 18px rgba(34, 197, 94, 0.48) !important;
+}
+
+.hero-social:hover {
+  border-color: rgba(74, 222, 128, 0.78) !important;
+  background: rgba(34, 197, 94, 0.14) !important;
+  color: #86efac !important;
+  box-shadow: 0 0 18px rgba(34, 197, 94, 0.32) !important;
+}
+
+.hero-social:hover svg {
+  color: #86efac !important;
 }

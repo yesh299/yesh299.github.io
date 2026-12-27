@@ -113,7 +113,7 @@ const Hero = () => {
                 className="btn-outline hero-secondary"
               >
                 <HiDownload />
-                Download Resume
+                Download Resume 
               </a>
             </motion.div>
 

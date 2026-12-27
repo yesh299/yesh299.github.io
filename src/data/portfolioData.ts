@@ -27,7 +27,7 @@ export const personalInfo = {
   location: "Jharkhand, India",
   email: "tyesh3651@gmail.com",
   resumeUrl:
-    "https://drive.google.com/file/d/1ZfVPzxLiMM2XcdLa1HH0A4eVOldz3syu/view?usp=drive_link",
+    "https://drive.google.com/file/d/1Bj432qhUIFxAL2WckhmkS2sQcwq7Z4Vo/view?usp=drive_link",
 };
 
 export const socialLinks = {
@@ -79,10 +79,10 @@ export const projects = [
     id: 6,
     title: "Lucky Hideout Cafe",
     description:
-      "A cafe website showcasing premium coffee, delicious food, and a cozy atmosphere.",
+      "Lucky Hideout Cafe is a cozy and welcoming place to relax, unwind, and enjoy delicious food and refreshing beverages. With a comfortable atmosphere and friendly vibes, it's the perfect spot to catch up with friends, spend quality time, or take a peaceful break from your busy day. Whether you're looking for a casual hangout or a relaxing café experience, Lucky Hideout Cafe is your little escape from the everyday hustle.",
     techStack: ["React", "Tailwind CSS", "JavaScript"],
     liveUrl: "https://cafe-hideout-five.vercel.app/",
-    githubUrl: null,
+    githubUrl: "https://github.com/yesh299/Cafe_hideout",
     image: luckyHideoutCafeImage,
     imageWidth: 1365,
     imageHeight: 768,
@@ -91,10 +91,18 @@ export const projects = [
     id: 5,
     title: "AI Thumbnail Generator",
     description:
-      "Create eye-catching video thumbnails in seconds with this AI-powered thumbnail generator.",
-    techStack: ["React", "Tailwind CSS", "JavaScript"],
+      "AI Thumbnail Generator is an intelligent tool that helps users create eye-catching and professional YouTube thumbnails using AI. It simplifies the thumbnail design process by generating creative visuals based on user prompts and preferences. With an easy-to-use interface and AI-powered features, users can create attractive thumbnails quickly without requiring advanced graphic design skills.",
+    techStack: [
+      "React",
+      "Tailwind CSS",
+      "JavaScript",
+      "TypeScript",
+      "MongoDB",
+      "geminiAPI",
+      "Cloudinary",
+    ],
     liveUrl: "https://ai-thumbnail-generator-chi.vercel.app/",
-    githubUrl: null,
+    githubUrl: "https://github.com/yesh299/AI--Thumbnail-Generator",
     image: aiThumbnailGeneratorImage,
     imageWidth: 1365,
     imageHeight: 768,
@@ -151,10 +159,10 @@ export const projects = [
 
 export const experience = {
   title: "Full Stack Developer Intern",
-  company: "Tekshapers Software Solutions Pvt. Ltd.",
+  company: "TekShapers Software Solutions Pvt. Ltd.",
   duration: "03 August 2026 – 16 September 2026 · 45 days · Onsite",
   image: internshipCertificate,
-  content:
+  content: 
     "Completed a 45-day onsite internship focused on full stack development. Worked on web application development, implementation, testing, and related software development tasks while building practical experience with professional development workflows.",
 };
 
