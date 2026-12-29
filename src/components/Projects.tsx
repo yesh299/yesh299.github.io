@@ -16,7 +16,11 @@ const ProjectCard = ({
       initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.4, delay: index * 0.05 }}
+      transition={{
+        duration: 0.65,
+        delay: index * 0.05,
+        ease: [0.22, 1, 0.36, 1],
+      }}
       whileHover={{ y: -8 }}
       className="project-card work-card group"
     >
@@ -104,7 +108,7 @@ const Projects = () => {
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.4 }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
         >
           <p className="section-label">My Portfolio</p>
           <h2 className="section-heading">

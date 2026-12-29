@@ -239,7 +239,6 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  animation: ambientPulse 8s ease-in-out infinite;
 }
 
 /* Orb 1 - Cyan top-left */
@@ -311,7 +310,6 @@
   filter: blur(50px);
   top: 55%;
   left: 8%;
-  animation: orbFloat4 30s ease-in-out infinite;
 }
 
 /* Orb 5 - Blue top-right */
@@ -329,7 +327,6 @@
   filter: blur(45px);
   top: 10%;
   right: 20%;
-  animation: orbFloat5 15s ease-in-out infinite;
 }
 
 /* Floating star particles */
@@ -415,18 +412,6 @@
   animation: starTwinkle 6s ease-in-out infinite alternate;
 }
 
-@keyframes ambientPulse {
-  0%,
-  100% {
-    transform: translate(-50%, -50%) scale(1);
-    opacity: 1;
-  }
-  50% {
-    transform: translate(-50%, -50%) scale(1.15);
-    opacity: 0.7;
-  }
-}
-
 @keyframes orbFloat1 {
   0%,
   100% {
@@ -463,26 +448,6 @@
   }
 }
 
-@keyframes orbFloat4 {
-  0%,
-  100% {
-    transform: translate(0, 0) scale(1);
-  }
-  50% {
-    transform: translate(70px, -60px) scale(1.08);
-  }
-}
-
-@keyframes orbFloat5 {
-  0%,
-  100% {
-    transform: translate(0, 0) scale(1);
-  }
-  50% {
-    transform: translate(-50px, 70px) scale(1.15);
-  }
-}
-
 @keyframes starTwinkle {
   0% {
     opacity: 0.6;
@@ -516,7 +481,6 @@
   background: radial-gradient(circle, #734b6d, #42275a);
   bottom: -60px;
   left: -60px;
-  animation: pulseGlow 10s ease-in-out infinite reverse;
 }
 
 .glow-circle-3 {
@@ -525,7 +489,6 @@
   background: radial-gradient(circle, #734b6d, #42275a);
   top: 50%;
   left: 50%;
-  animation: pulseGlow 12s ease-in-out infinite;
 }
 
 @keyframes pulseGlow {
@@ -3691,7 +3654,7 @@ html.dark #contact textarea {
 }
 
 .certificate-viewer {
-  padding: 1rem;
+  padding: 0;
 }
 
 .certificate-photo-frame {
@@ -3711,9 +3674,9 @@ html.dark #contact textarea {
       border-box;
   box-shadow:
     0 0 0 1px rgba(255, 255, 255, 0.65),
-    0 0 0 6px rgba(99, 102, 241, 0.16),
-    0 22px 55px rgba(0, 0, 0, 0.42),
-    0 0 32px rgba(168, 85, 247, 0.28);
+    0 0 0 4px rgba(99, 102, 241, 0.12),
+    0 12px 30px rgba(30, 41, 59, 0.12),
+    0 0 24px rgba(168, 85, 247, 0.16);
 }
 
 .certificate-photo-frame::before,
@@ -3770,7 +3733,7 @@ html.dark #contact textarea {
 
 @media (max-width: 640px) {
   .certificate-viewer {
-    padding: 0.55rem;
+    padding: 0;
   }
 
   .certificate-photo-frame {
@@ -3794,7 +3757,7 @@ html.dark #contact textarea {
 }
 .certificate-modal > p {
   max-width: 100%;
-  color: #ffffff !important;
+  color: #1f2937 !important;
   font-size: 1rem;
   line-height: 1.35;
 }
@@ -4074,6 +4037,7 @@ html.dark #contact textarea {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
   }
+
 }
 
 /* Final white-theme background treatment */
@@ -4658,6 +4622,70 @@ nav .brand-mark {
 
 #services .service-card h3,
 #services .service-card:hover h3 {
+  color: #86efac !important;
+  -webkit-text-fill-color: #86efac !important;
+}
+
+#services .section-label {
+  color: #a5b4fc !important;
+  -webkit-text-fill-color: #a5b4fc !important;
+}
+
+#services .section-heading .gradient-text {
+  background: linear-gradient(135deg, #f8fafc, #a5b4fc) !important;
+  background-clip: text !important;
+  color: transparent !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+#services .section-subtitle {
+  color: #cbd5e1 !important;
+  -webkit-text-fill-color: #cbd5e1 !important;
+}
+
+#services .services-hub-title {
+  background: linear-gradient(135deg, #f8fafc, #a5b4fc);
+  background-clip: text;
+  color: transparent !important;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent !important;
+}
+
+#services .services-hub-pulse {
+  animation: services-hub-signal 2.8s ease-out infinite;
+}
+
+#services .services-hub-pulse-delayed {
+  animation-delay: 1.4s;
+}
+
+@keyframes services-hub-signal {
+  from {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(1.32);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #services .services-hub-pulse {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+#services .services-hub-caption,
+#services .services-node-description {
+  color: #cbd5e1 !important;
+  -webkit-text-fill-color: #cbd5e1 !important;
+}
+
+#services .services-node-title {
   color: #86efac !important;
   -webkit-text-fill-color: #86efac !important;
 }

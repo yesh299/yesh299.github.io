@@ -85,20 +85,27 @@ const Navbar = () => {
   }, []);
 
   const handleClick = (href: string) => {
-    setIsOpen(false);
-    setTimeout(() => {
+    const scrollToTarget = () => {
       const element = document.querySelector(href);
       if (element) {
         element.scrollIntoView({ behavior: "smooth" });
       }
-    }, 300);
+    };
+
+    if (isOpen) {
+      setIsOpen(false);
+      window.setTimeout(scrollToTarget, 200);
+      return;
+    }
+
+    scrollToTarget();
   };
 
   return (
     <motion.nav
       initial={{ y: -100 }}
       animate={{ y: 0 }}
-      transition={{ duration: 0.5 }}
+      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
       className={`fixed top-0 left-0 right-0 z-[9999] transition-[background-color,border-color,box-shadow] duration-300 ${
         scrolled ? "glass shadow-lg shadow-black/10" : "bg-transparent"
       }`}

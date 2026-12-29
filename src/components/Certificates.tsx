@@ -1,4 +1,4 @@
-import { memo, useCallback, useState } from "react";
+import { memo, useCallback, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { HiX, HiZoomIn } from "react-icons/hi";
@@ -23,7 +23,7 @@ const CertificateCard = memo(
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{
-        duration: 0.4,
+        duration: 0.65,
         delay: index * 0.04,
         ease: [0.22, 1, 0.36, 1],
       }}
@@ -90,6 +90,20 @@ const Certificates = () => {
     setSelected(certificate);
   }, []);
 
+  useEffect(() => {
+    if (!selected) return;
+
+    const previousOverflow = document.body.style.overflow;
+    const previousRootOverflow = document.documentElement.style.overflow;
+    document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.documentElement.style.overflow = previousRootOverflow;
+    };
+  }, [selected]);
+
   return (
     <section id="certificates" className="py-20 md:py-28 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -97,7 +111,7 @@ const Certificates = () => {
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
         >
           <h2 className="section-heading">
             My <span className="gradient-text font-display">Certificates</span>
@@ -133,12 +147,9 @@ const Certificates = () => {
               aria-labelledby="certificate-modal-title"
               onClick={() => setSelected(null)}
             >
-              {/* Backdrop */}
-              <div className="absolute inset-0 bg-black/85 backdrop-blur-sm sm:backdrop-blur-[2px]" />
-
               {/* Modal Content */}
               <motion.div
-                className="certificate-modal relative z-10 flex max-h-[92vh] w-full max-w-6xl flex-col items-center rounded-2xl bg-black/40 p-3 sm:p-5"
+                className="certificate-modal relative z-10 flex max-h-[92vh] w-full max-w-6xl flex-col items-center p-0"
                 initial={{ scale: 0.8, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
                 exit={{ scale: 0.8, opacity: 0 }}
@@ -148,20 +159,19 @@ const Certificates = () => {
                 }}
                 onClick={(e) => e.stopPropagation()}
               >
-                {/* Close Button */}
-                <button
-                  onClick={() => setSelected(null)}
-                  className="absolute -top-4 -right-4 z-20 w-10 h-10 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center text-white shadow-lg hover:scale-110 transition-transform"
-                  aria-label="Close certificate preview"
-                >
-                  <HiX className="w-5 h-5" />
-                </button>
-
                 {/* Certificate Image */}
-                <div className="certificate-viewer flex min-h-32 w-full flex-1 items-center justify-center overflow-auto rounded-xl bg-black/30">
+                <div className="certificate-viewer flex min-h-32 w-fit max-w-full flex-none items-center justify-center overflow-auto">
                   <div className="certificate-photo-frame">
+                    <button
+                      type="button"
+                      onClick={() => setSelected(null)}
+                      className="absolute right-3 top-3 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-primary to-secondary text-white shadow-lg transition-transform hover:scale-110"
+                      aria-label="Close certificate preview"
+                    >
+                      <HiX className="h-5 w-5" />
+                    </button>
                     {imageError ? (
-                      <p className="p-6 text-center text-white">
+                      <p className="p-6 text-center text-gray-900">
                         Certificate image could not be loaded.
                       </p>
                     ) : isPdf(selected.image) ? (

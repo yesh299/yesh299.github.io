@@ -1,5 +1,11 @@
 import { FormEvent, useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import {
+  animate,
+  AnimatePresence,
+  motion,
+  useMotionValue,
+  useTransform,
+} from "framer-motion";
 import {
   HiPaperAirplane,
   HiRefresh,
@@ -39,10 +45,54 @@ type Message = {
 
 type Greeting = "welcome" | "help" | null;
 
+const VISIT_COUNT_BASELINE = 100;
+
+const getVisitCountStorageKey = () =>
+  `portfolio-visits:${window.location.hostname || "yesh299.github.io"}`;
+
+const readStoredVisitCount = () => {
+  try {
+    const storedCount = window.localStorage.getItem(getVisitCountStorageKey());
+    if (storedCount === null) return VISIT_COUNT_BASELINE;
+
+    const parsedCount = Number(storedCount);
+    if (Number.isSafeInteger(parsedCount) && parsedCount >= VISIT_COUNT_BASELINE) {
+      return parsedCount;
+    }
+
+    console.error("Stored portfolio visit count is invalid.");
+  } catch (error) {
+    console.error("Unable to read stored portfolio visit count.", error);
+  }
+
+  return VISIT_COUNT_BASELINE;
+};
+
 const initialMessage: Message = {
   id: 1,
   role: "assistant",
   text: "Hi! I’m Yesh’s portfolio assistant. Ask me about his skills, projects, experience, or how to get in touch.",
+};
+
+const AnimatedVisitorCount = ({ value }: { value: number }) => {
+  const animatedValue = useMotionValue(value);
+  const roundedValue = useTransform(animatedValue, Math.round);
+
+  useEffect(() => {
+    const difference = value - animatedValue.get();
+    if (difference === 0) return;
+
+    const duration =
+      Math.min(2500, Math.max(400, Math.abs(difference) * 80)) / 1000;
+    const controls = animate(animatedValue, value, {
+      duration,
+      ease: "easeInOut",
+    });
+
+    return () => controls.stop();
+  }, [animatedValue, value]);
+
+  return <motion.span className="tabular-nums">{roundedValue}</motion.span>;
 };
 
 const quickQuestions = [
@@ -218,6 +268,7 @@ const getResponse = (question: string): Omit<Message, "id" | "role"> => {
 const Chatbot = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [input, setInput] = useState("");
+  const [visitCount, setVisitCount] = useState(readStoredVisitCount);
   const [messages, setMessages] = useState<Message[]>([initialMessage]);
   const [selectedCertificate, setSelectedCertificate] = useState<ChatLink | null>(
     null,
@@ -225,10 +276,61 @@ const Chatbot = () => {
   const [greeting, setGreeting] = useState<Greeting>(null);
   const chatbotRef = useRef<HTMLDivElement>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const hasTrackedVisit = useRef(false);
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages]);
+
+  useEffect(() => {
+    const countVisit = !hasTrackedVisit.current;
+    hasTrackedVisit.current = true;
+
+    const namespace = window.location.hostname || "yesh299.github.io";
+    const counterUrl = "https://abacus.jasoncameron.dev";
+    const updateVisitCount = async (countVisit: boolean) => {
+      const endpoint = countVisit ? "hit" : "get";
+
+      try {
+        const response = await fetch(
+          `${counterUrl}/${endpoint}/${namespace}/portfolio-visits`,
+        );
+        if (!response.ok) {
+          throw new Error(`Counter request failed with status ${response.status}`);
+        }
+
+        const result: unknown = await response.json();
+        if (
+          typeof result !== "object" ||
+          result === null ||
+          !("value" in result) ||
+          typeof result.value !== "number"
+        ) {
+          throw new Error("Counter API returned an invalid response");
+        }
+
+        const nextVisitCount = result.value + VISIT_COUNT_BASELINE - 1;
+        try {
+          window.localStorage.setItem(
+            getVisitCountStorageKey(),
+            String(nextVisitCount),
+          );
+        } catch (error) {
+          console.error("Unable to save portfolio visit count.", error);
+        }
+        setVisitCount(nextVisitCount);
+      } catch (error) {
+        console.error("Unable to update portfolio visit count.", error);
+      }
+    };
+
+    if (countVisit) void updateVisitCount(true);
+    const refreshInterval = window.setInterval(() => {
+      void updateVisitCount(false);
+    }, 30_000);
+
+    return () => window.clearInterval(refreshInterval);
+  }, []);
 
   useEffect(() => {
     if (!selectedCertificate) return;
@@ -340,13 +442,13 @@ const Chatbot = () => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
             transition={{ duration: 0.2 }}
-            className="chatbot-shell mb-3 ml-auto flex h-[min(480px,calc(100svh-7rem))] w-full max-w-[320px] flex-col overflow-hidden rounded-[1.35rem] border border-rose-100 bg-white/95 shadow-2xl shadow-red-950/20 backdrop-blur-xl sm:h-[430px] sm:w-[320px]"
+            className="chatbot-shell mb-3 ml-auto flex h-[min(400px,calc(100svh-8rem))] w-full max-w-[270px] flex-col overflow-hidden rounded-[1.35rem] border border-rose-100 bg-white/95 shadow-2xl shadow-red-950/20 backdrop-blur-xl sm:h-[370px] sm:w-[270px]"
             aria-label="Portfolio assistant"
           >
             <header className="chatbot-header flex items-center justify-between border-b border-white/10 bg-gradient-to-r from-rose-500/25 via-red-500/15 to-orange-400/10 px-4 py-3">
               <div className="flex items-center gap-3">
-                <div className="chatbot-brand-icon relative flex h-9 w-9 items-center justify-center rounded-full bg-white text-rose-700 shadow-md">
-                  <MdSmartToy className="h-4 w-4" />
+                <div className="chatbot-brand-icon relative flex h-8 w-8 items-center justify-center rounded-full bg-white text-rose-700 shadow-md">
+                  <MdSmartToy className="h-3.5 w-3.5" />
                   <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-[#151b30] bg-emerald-400" />
                 </div>
                 <div>
@@ -567,13 +669,13 @@ const Chatbot = () => {
             initial={{ opacity: 0, y: 8, scale: 0.9 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.9 }}
-            className="chatbot-greeting absolute bottom-[calc(100%+0.75rem)] right-0 w-[min(250px,calc(100vw-2rem))] rounded-2xl border border-rose-200 bg-white px-4 py-3 text-sm font-semibold text-rose-950 shadow-xl shadow-red-950/20"
+            className="chatbot-greeting absolute bottom-[calc(100%+0.75rem)] right-0 w-[min(200px,calc(100vw-2rem))] rounded-2xl border border-rose-200 bg-white px-2.5 py-2 text-[11px] font-semibold text-rose-950 shadow-xl shadow-red-950/20"
             role="status"
           >
-            <span className="absolute -bottom-2 right-5 h-4 w-4 rotate-45 border-b border-r border-rose-200 bg-white" />
+            <span className="absolute -bottom-1.5 right-4 h-3.5 w-3.5 rotate-45 border-b border-r border-rose-200 bg-white" />
             <div className="relative flex items-center gap-2">
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-rose-100 text-rose-700">
-                <MdSmartToy className="h-4 w-4" />
+              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-rose-100 text-rose-700">
+                <MdSmartToy className="h-3 w-3" />
               </span>
               <span>
                 {greeting === "welcome"
@@ -585,17 +687,42 @@ const Chatbot = () => {
         )}
       </AnimatePresence>
 
-      <motion.button
-        type="button"
-        onClick={() => (isOpen ? closeChat() : setIsOpen(true))}
-        whileHover={{ scale: 1.06 }}
-        whileTap={{ scale: 0.94 }}
-        className="chatbot-launcher relative ml-auto flex h-14 w-14 items-center justify-center rounded-full border border-rose-300 bg-gradient-to-br from-red-500 to-rose-700 text-white shadow-lg shadow-red-300/60"
-        aria-label={isOpen ? "Close portfolio assistant" : "Open portfolio assistant"}
+      <div
+        className="fixed bottom-4 left-3 z-[9998] flex h-10 items-center gap-2 rounded-full border border-rose-200 bg-white/95 px-3.5 text-xs font-semibold text-rose-800 shadow-md shadow-rose-950/10 backdrop-blur sm:bottom-6 sm:left-6"
+        aria-label={`Portfolio users: ${visitCount}`}
+        title="Portfolio users"
+        role="status"
       >
-        <MdSmartToy className="chatbot-launcher-icon h-6 w-6" />
-        <span className="chatbot-online-dot absolute right-0 top-0 h-3.5 w-3.5 rounded-full border-2 border-white bg-emerald-400" />
-      </motion.button>
+        <span className="relative flex h-3 w-3 items-center justify-center" aria-hidden="true">
+          <span className="absolute h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+          <span className="relative h-2 w-2 rounded-full bg-emerald-500" />
+        </span>
+        <span>Users</span>
+        <AnimatedVisitorCount value={visitCount} />
+      </div>
+      <div className="flex items-center justify-end">
+        <motion.button
+          type="button"
+          onClick={() => (isOpen ? closeChat() : setIsOpen(true))}
+          whileHover={{ scale: 1.06 }}
+          whileTap={{ scale: 0.94 }}
+          className="chatbot-launcher relative flex h-12 w-12 items-center justify-center rounded-full border border-rose-300 bg-gradient-to-br from-red-500 to-rose-700 text-white shadow-lg shadow-red-300/60"
+          aria-label={isOpen ? "Close portfolio assistant" : "Open portfolio assistant"}
+        >
+          <span
+            className="absolute inset-0 z-0 animate-ping rounded-full border-2 border-rose-200/70"
+            aria-hidden="true"
+          />
+          <MdSmartToy className="chatbot-launcher-icon relative z-10 h-[18px] w-[18px]" />
+          <span
+            className="absolute right-0 top-0 z-20 flex h-3 w-3 items-center justify-center"
+            aria-hidden="true"
+          >
+            <span className="absolute h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+            <span className="chatbot-online-dot relative h-2.5 w-2.5 rounded-full border-2 border-white bg-emerald-500" />
+          </span>
+        </motion.button>
+      </div>
     </div>
   );
 };

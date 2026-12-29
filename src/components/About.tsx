@@ -5,7 +5,11 @@ import { HiAcademicCap, HiLocationMarker, HiCode } from "react-icons/hi";
 const About = () => {
   const fadeInUp = {
     hidden: { opacity: 0, y: 40 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.4 } },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] },
+    },
   };
 
   const stats = [
@@ -38,7 +42,7 @@ const About = () => {
             initial={{ opacity: 0, x: -50 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.4 }}
+            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
             className="flex justify-center"
           >
             <div className="about-image-wrap relative">
@@ -64,7 +68,7 @@ const About = () => {
             initial={{ opacity: 0, x: 50 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.4 }}
+            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
           >
             <p className="text-gray-300 text-base leading-relaxed mb-8 about-copy">
               {aboutText}
@@ -78,7 +82,11 @@ const About = () => {
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: index * 0.05 }}
+                  transition={{
+                    duration: 0.65,
+                    delay: index * 0.05,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
                   className="about-stat-card p-3 text-center"
                 >
                   <div className="about-stat-icon">
@@ -96,7 +104,11 @@ const About = () => {
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: 0.2 }}
+              transition={{
+                duration: 0.65,
+                delay: 0.2,
+                ease: [0.22, 1, 0.36, 1],
+              }}
             >
               <a
                 href="#contact"

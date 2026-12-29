@@ -15,7 +15,7 @@ const Experience = () => {
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.4 }}
+            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
           >
             <h2 className="section-heading">
               My <span className="gradient-text">Experience</span>
@@ -28,7 +28,7 @@ const Experience = () => {
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.4 }}
+              transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
             >
               <div className="glass-card journey-panel experience-panel p-6 md:p-8">
                 <div className="journey-panel-heading flex items-center gap-4 mb-6">
@@ -94,7 +94,7 @@ const Experience = () => {
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.4 }}
+            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
           >
             <h2 className="section-heading">
               My <span className="gradient-text">Education</span>
@@ -106,7 +106,7 @@ const Experience = () => {
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.4 }}
+            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className="glass-card journey-panel education-panel p-6 md:p-8">
               <div className="journey-panel-heading flex items-center gap-4 mb-6">
