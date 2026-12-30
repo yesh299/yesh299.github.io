@@ -116,8 +116,8 @@ const Hero = () => {
                 rel="noopener noreferrer"
                 className="btn-outline hero-secondary"
               >
-                <HiDownload />
-                Download Resume 
+                <HiDownload className="h-4 w-4 shrink-0" aria-hidden="true" />
+                Download Resume
               </a>
             </motion.div>
 

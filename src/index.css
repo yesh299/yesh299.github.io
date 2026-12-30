@@ -8,15 +8,18 @@
 }
 
 :root {
-  --plum-900: #faf7fb;
-  --plum-800: #f4edf6;
-  --plum-700: #42275a;
-  --plum-500: #734b6d;
-  --ink: #24132f;
-  --muted: #6f6173;
-  --line: rgba(66, 39, 90, 0.14);
-  --surface: rgba(255, 255, 255, 0.82);
-  --brand-gradient: linear-gradient(135deg, #42275a, #734b6d);
+  --burgundy: #5a1722;
+  --bone: #f0e6d9;
+  --marigold: #f2a52e;
+  --plum-900: var(--bone);
+  --plum-800: #e8d9c8;
+  --plum-700: var(--burgundy);
+  --plum-500: var(--marigold);
+  --ink: var(--burgundy);
+  --muted: #765c56;
+  --line: rgba(90, 23, 34, 0.16);
+  --surface: rgba(240, 230, 217, 0.9);
+  --brand-gradient: linear-gradient(135deg, var(--burgundy), var(--marigold));
 }
 
 @layer base {
@@ -4784,4 +4787,937 @@ main .certificate-card:hover,
 
 .hero-social:hover svg {
   color: #86efac !important;
+}
+
+/* Burgundy, bone, and marigold brand palette */
+html:not(.dark) {
+  color-scheme: light;
+}
+
+html.dark {
+  --bone: #f0e6d9;
+  --surface: rgba(66, 20, 30, 0.94);
+  --line: rgba(240, 230, 217, 0.18);
+  color-scheme: dark;
+}
+
+html:not(.dark) body,
+html:not(.dark) .animated-gradient,
+html:not(.dark) section[id],
+html:not(.dark) footer {
+  background: var(--bone) !important;
+  color: var(--burgundy) !important;
+}
+
+html:not(.dark) #root h1,
+html:not(.dark) #root h2,
+html:not(.dark) #root h3,
+html:not(.dark) #root h4,
+html:not(.dark) #root h5,
+html:not(.dark) #root h6,
+html:not(.dark) #root .text-white,
+html:not(.dark) #root .text-gray-900,
+html:not(.dark) #root .text-gray-700,
+html:not(.dark) #root .text-gray-500,
+html:not(.dark) #root .text-gray-400,
+html:not(.dark) #root .text-gray-300,
+html:not(.dark) #root .about-copy,
+html:not(.dark) #root .services-node-title,
+html:not(.dark) #root .contact-heading,
+html:not(.dark) #root .certificate-card-body h3,
+html:not(.dark) #root #certificate-modal-title {
+  color: var(--burgundy) !important;
+  -webkit-text-fill-color: var(--burgundy) !important;
+}
+
+html:not(.dark) #root p,
+html:not(.dark) #root label,
+html:not(.dark) #root .section-subtitle,
+html:not(.dark) #root .services-node-description,
+html:not(.dark) #root .services-hub-caption {
+  color: #765c56 !important;
+  -webkit-text-fill-color: #765c56 !important;
+}
+
+html:not(.dark) #root .gradient-text,
+html:not(.dark) #root .section-label,
+html:not(.dark) #root .hero-kicker,
+html:not(.dark) #root .text-primary,
+html:not(.dark) #root .service-number,
+html:not(.dark) #root .service-arrow,
+html:not(.dark) #root .education-index {
+  color: var(--burgundy) !important;
+  -webkit-text-fill-color: var(--burgundy) !important;
+}
+
+html:not(.dark) #root .journey-icon svg,
+html:not(.dark) #root .service-icon svg,
+html:not(.dark) #root .contact-info-icon svg,
+html:not(.dark) #root .about-stat-icon svg {
+  color: var(--marigold) !important;
+  -webkit-text-fill-color: var(--marigold) !important;
+}
+
+html:not(.dark) #root .glass,
+html:not(.dark) #root .glass-card,
+html:not(.dark) #root .nav-pill,
+html:not(.dark) #root .project-card,
+html:not(.dark) #root .skill-section-panel,
+html:not(.dark) #root .experience-panel,
+html:not(.dark) #root .education-panel,
+html:not(.dark) #root .education-grid .education-item,
+html:not(.dark) #root .experience-highlight,
+html:not(.dark) #root .certificate-preview,
+html:not(.dark) #root .hero-content .glass-card {
+  border-color: rgba(90, 23, 34, 0.16) !important;
+  background-color: rgba(240, 230, 217, 0.94) !important;
+  color: var(--burgundy) !important;
+}
+
+html:not(.dark) #root .project-tech,
+html:not(.dark) #root .skill-icon,
+html:not(.dark) #root .about-stat-icon,
+html:not(.dark) #root .service-icon,
+html:not(.dark) #root .contact-info-icon,
+html:not(.dark) #root .experience-icon,
+html:not(.dark) #root .education-icon,
+html:not(.dark) #root .education-badge,
+html:not(.dark) #root .experience-status {
+  border-color: rgba(90, 23, 34, 0.18) !important;
+  background-color: rgba(242, 165, 46, 0.18) !important;
+  color: var(--burgundy) !important;
+}
+
+html:not(.dark) #root .btn-primary,
+html:not(.dark) #root .btn-outline,
+html:not(.dark) #root .hero-primary,
+html:not(.dark) #root .hero-secondary,
+html:not(.dark) #root .project-live-link,
+html:not(.dark) #root .chatbot-launcher {
+  border-color: var(--burgundy) !important;
+  background: var(--burgundy) !important;
+  color: var(--bone) !important;
+  -webkit-text-fill-color: var(--bone) !important;
+}
+
+html:not(.dark) #root .btn-primary:hover,
+html:not(.dark) #root .btn-outline:hover,
+html:not(.dark) #root .hero-primary:hover,
+html:not(.dark) #root .hero-secondary:hover,
+html:not(.dark) #root .project-live-link:hover,
+html:not(.dark) #root .chatbot-launcher:hover {
+  border-color: var(--marigold) !important;
+  background: var(--marigold) !important;
+  color: var(--burgundy) !important;
+  -webkit-text-fill-color: var(--burgundy) !important;
+}
+
+html:not(.dark) #root .hero-secondary {
+  border-color: var(--burgundy) !important;
+  background: rgba(90, 23, 34, 0.04) !important;
+  color: var(--burgundy) !important;
+  -webkit-text-fill-color: var(--burgundy) !important;
+}
+
+html:not(.dark) #root .hero-secondary:hover {
+  background: var(--marigold) !important;
+}
+
+html:not(.dark) #root nav a,
+html:not(.dark) #root .theme-toggle,
+html:not(.dark) #root .project-github-link,
+html:not(.dark) #root .hero-secondary {
+  color: var(--burgundy) !important;
+}
+
+html:not(.dark) #root nav a:hover,
+html:not(.dark) #root nav a.bg-white\/10,
+html:not(.dark) #root .theme-toggle:hover,
+html:not(.dark) #root a:hover {
+  color: #a66012 !important;
+}
+
+html:not(.dark) #root .hero-kicker,
+html:not(.dark) #root .hero-title-accent {
+  border-color: rgba(242, 165, 46, 0.45);
+  background-color: rgba(242, 165, 46, 0.14);
+}
+
+html:not(.dark) #root .hero-kicker {
+  border-color: rgba(242, 165, 46, 0.45) !important;
+  background: rgba(242, 165, 46, 0.14) !important;
+  color: var(--burgundy) !important;
+  -webkit-text-fill-color: var(--burgundy) !important;
+}
+
+html:not(.dark) #root .hero-kicker::before {
+  background: var(--marigold) !important;
+  box-shadow: 0 0 0 4px rgba(242, 165, 46, 0.18) !important;
+}
+
+html:not(.dark) #root .hero-title-line,
+html:not(.dark) #root .brand-name {
+  color: var(--burgundy) !important;
+  -webkit-text-fill-color: var(--burgundy) !important;
+}
+
+html:not(.dark) #root .hero-title-accent {
+  background: linear-gradient(135deg, var(--burgundy), var(--marigold)) !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+html:not(.dark) #root nav img {
+  border-color: rgba(242, 165, 46, 0.7) !important;
+  box-shadow: 0 4px 12px rgba(90, 23, 34, 0.18) !important;
+}
+
+html:not(.dark) #root .nav-pill a.bg-white\/10 {
+  background: rgba(242, 165, 46, 0.2) !important;
+  color: var(--burgundy) !important;
+}
+
+html:not(.dark) #root .hero-social-links {
+  border-color: rgba(90, 23, 34, 0.16) !important;
+  background: rgba(240, 230, 217, 0.88) !important;
+}
+
+html:not(.dark) #root .services-hub-title {
+  background: linear-gradient(135deg, var(--bone), var(--marigold)) !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+html:not(.dark) #root #services .services-hub,
+html:not(.dark) #root #services .services-node-card {
+  border-color: rgba(90, 23, 34, 0.18) !important;
+  background: var(--burgundy) !important;
+}
+
+html:not(.dark) #root #services .services-node-card *,
+html:not(.dark) #root #services .services-node-card .services-node-title {
+  color: var(--bone) !important;
+  -webkit-text-fill-color: var(--bone) !important;
+}
+
+html:not(.dark) #root #services .services-node-card .service-number,
+html:not(.dark) #root #services .services-node-card .service-arrow {
+  color: var(--marigold) !important;
+  -webkit-text-fill-color: var(--marigold) !important;
+}
+
+html:not(.dark) #root #services .services-node-card:hover {
+  border-color: var(--marigold) !important;
+  background: #42141e !important;
+}
+
+html:not(.dark) #root #services .services-hub-pulse {
+  border-color: rgba(242, 165, 46, 0.65) !important;
+}
+
+html:not(.dark) #root .hero-profile-frame {
+  border-color: var(--bone) !important;
+  box-shadow: 0 0 0 2px rgba(242, 165, 46, 0.55), 0 16px 34px rgba(90, 23, 34, 0.18) !important;
+}
+
+html:not(.dark) #root nav > div[style] {
+  background: rgba(240, 230, 217, 0.98) !important;
+}
+
+html:not(.dark) #root .animated-gradient::before {
+  background-image:
+    linear-gradient(rgba(90, 23, 34, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(90, 23, 34, 0.025) 1px, transparent 1px) !important;
+}
+
+html:not(.dark) #root .animated-gradient::after,
+html.dark #root .animated-gradient::after {
+  background: radial-gradient(circle, rgba(242, 165, 46, 0.12), transparent 70%) !important;
+}
+
+html:not(.dark) #root .bg-orb-1,
+html:not(.dark) #root .bg-orb-2,
+html:not(.dark) #root .bg-orb-3,
+html:not(.dark) #root .bg-orb-4,
+html:not(.dark) #root .bg-orb-5 {
+  background: radial-gradient(
+    circle,
+    rgba(90, 23, 34, 0.1),
+    rgba(242, 165, 46, 0.08) 42%,
+    transparent 70%
+  ) !important;
+}
+
+html.dark #root .bg-orb-1,
+html.dark #root .bg-orb-2,
+html.dark #root .bg-orb-3,
+html.dark #root .bg-orb-4,
+html.dark #root .bg-orb-5 {
+  background: radial-gradient(circle, rgba(242, 165, 46, 0.14), transparent 70%) !important;
+}
+
+html:not(.dark) #root .chatbot-shell {
+  border-color: rgba(90, 23, 34, 0.2) !important;
+  background: var(--bone) !important;
+  color: var(--burgundy) !important;
+}
+
+html:not(.text-white) #root .chatbot-shell .chatbot-header,
+html:not(.dark) #root .chatbot-shell .chatbot-user-message {
+  background: linear-gradient(135deg, var(--surface), #762431) !important;
+}
+
+html:not(.dark) #root .chatbot-shell .chatbot-body,
+html:not(.dark) #root .chatbot-shell .chatbot-assistant-message,
+html:not(.dark) #root .chatbot-shell .chatbot-question,
+html:not(.dark) #root .chatbot-shell .chatbot-project-card,
+html:not(.dark) #root .chatbot-shell .chatbot-input {
+  border-color: rgba(90, 23, 34, 0.16) !important;
+  background: #f7efe5 !important;
+  color: var(--burgundy) !important;
+}
+
+html:not(.dark) #root .chatbot-shell .chatbot-header *,
+html:not(.dark) #root .chatbot-shell .chatbot-user-message {
+  color: var(--bone) !important;
+}
+
+html:not(.dark) #root .chatbot-shell .chatbot-brand-icon {
+  color: var(--burgundy) !important;
+}
+
+html:not(.dark) #root .chatbot-shell .chatbot-brand-icon span {
+  border-color: var(--white) !important;
+}
+
+html:not(.dark) #root .chatbot-shell button:not(.chatbot-launcher) {
+  border-color: rgba(90, 23, 34, 0.2) !important;
+  background: rgba(242, 165, 46, 0.2) !important;
+  color: var(--burgundy) !important;
+}
+
+html:not(.dark) #root .glass-card:hover,
+html:not(.dark) #root .projects-grid .project-card:hover,
+html:not(.dark) #root main .certificate-card:hover,
+html:not(.dark) #root .skill-section-panel .skill-card:hover,
+html:not(.dark) #root #about .about-stat-card:hover,
+html:not(.dark) #root .education-panel .education-grid .education-item:hover,
+html:not(.dark) #root .education-panel .education-degree-card:hover,
+html:not(.dark) #root .experience-panel .experience-highlight:hover,
+html:not(.dark) #root .experience-panel .certificate-preview:hover,
+html:not(.dark) #root .chatbot-shell .chatbot-project-card:hover,
+html:not(.dark) #root #contact .contact-social:hover,
+html:not(.dark) #root .hero-social:hover {
+  border-color: rgba(242, 165, 46, 0.78) !important;
+  box-shadow: 0 0 22px rgba(242, 165, 46, 0.2) !important;
+}
+
+html.dark body,
+html.dark .animated-gradient,
+html.dark section[id],
+html.dark footer {
+  background: #2b0c12 !important;
+  color: var(--bone) !important;
+}
+
+html.dark #root section[id],
+html.dark #root footer,
+html.dark #root #home {
+  background: #2b0c12 !important;
+}
+
+html.dark #root h1,
+html.dark #root h2,
+html.dark #root h3,
+html.dark #root h4,
+html.dark #root h5,
+html.dark #root h6,
+html.dark #root .text-white,
+html.dark #root .text-gray-900,
+html.dark #root .text-gray-700,
+html.dark #root .text-gray-500,
+html.dark #root .text-gray-400,
+html.dark #root .text-gray-300,
+html.dark #root p,
+html.dark #root label,
+html.dark #root .about-copy {
+  color: var(--bone) !important;
+  -webkit-text-fill-color: var(--bone) !important;
+}
+
+html.dark #root .glass,
+html.dark #root .glass-card,
+html.dark #root .nav-pill,
+html.dark #root .project-card,
+html.dark #root .skill-section-panel,
+html.dark #root .experience-panel,
+html.dark #root .education-panel,
+html.dark #root .education-grid .education-item,
+html.dark #root .experience-highlight,
+html.dark #root .certificate-preview {
+  border-color: rgba(240, 230, 217, 0.18) !important;
+  background: #42141e !important;
+  color: var(--bone) !important;
+}
+
+html.dark #root .gradient-text,
+html.dark #root .section-label,
+html.dark #root .hero-kicker,
+html.dark #root .text-primary,
+html.dark #root .service-number,
+html.dark #root .service-arrow,
+html.dark #root .education-index,
+html.dark #root .journey-icon svg,
+html.dark #root .service-icon svg,
+html.dark #root .contact-info-icon svg {
+  color: var(--marigold) !important;
+  -webkit-text-fill-color: var(--marigold) !important;
+}
+
+html.dark #root .hero-kicker {
+  border-color: rgba(242, 165, 46, 0.35) !important;
+  background: rgba(242, 165, 46, 0.12) !important;
+}
+
+html.dark #root .hero-title-line,
+html.dark #root .brand-name {
+  color: var(--bone) !important;
+  -webkit-text-fill-color: var(--bone) !important;
+}
+
+html.dark #root .btn-primary,
+html.dark #root .btn-outline,
+html.dark #root .hero-primary,
+html.dark #root .hero-secondary,
+html.dark #root .project-live-link,
+html.dark #root .chatbot-launcher {
+  border-color: var(--marigold) !important;
+  background: var(--marigold) !important;
+  color: var(--burgundy) !important;
+  -webkit-text-fill-color: var(--burgundy) !important;
+}
+
+html.dark #root .hero-secondary {
+  border-color: var(--marigold) !important;
+  background: transparent !important;
+  color: var(--bone) !important;
+  -webkit-text-fill-color: var(--bone) !important;
+}
+
+html.dark #root .hero-secondary:hover {
+  background: var(--marigold) !important;
+  color: var(--burgundy) !important;
+  -webkit-text-fill-color: var(--burgundy) !important;
+}
+
+html.dark #root nav a,
+html.dark #root .theme-toggle,
+html.dark #root .project-github-link {
+  color: var(--bone) !important;
+}
+
+html.dark #root #services .services-hub,
+html.dark #root #services .services-node-card {
+  border-color: rgba(242, 165, 46, 0.28) !important;
+  background: #42141e !important;
+}
+
+html.dark #root #services .services-node-card *,
+html.dark #root #services .services-node-card .services-node-title {
+  color: var(--bone) !important;
+  -webkit-text-fill-color: var(--bone) !important;
+}
+
+html.dark #root #services .services-node-card .service-number,
+html.dark #root #services .services-node-card .service-arrow {
+  color: var(--marigold) !important;
+  -webkit-text-fill-color: var(--marigold) !important;
+}
+
+html.dark #root #services .services-hub-title {
+  background: linear-gradient(135deg, var(--bone), var(--marigold)) !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+html.dark #root #services .services-hub-pulse {
+  border-color: rgba(242, 165, 46, 0.65) !important;
+}
+
+html.dark #root .chatbot-shell {
+  border-color: rgba(240, 230, 217, 0.18) !important;
+  background: #42141e !important;
+  color: var(--bone) !important;
+}
+
+html.dark #root .chatbot-shell .chatbot-body,
+html.dark #root .chatbot-shell .chatbot-assistant-message,
+html.dark #root .chatbot-shell .chatbot-question,
+html.dark #root .chatbot-shell .chatbot-project-card,
+html.dark #root .chatbot-shell .chatbot-input {
+  border-color: rgba(240, 230, 217, 0.16) !important;
+  background: #351018 !important;
+  color: var(--bone) !important;
+}
+
+html:not(.dark) #root #about .about-copy {
+  border-left-color: var(--marigold) !important;
+  background: #f7efe5 !important;
+  color: var(--burgundy) !important;
+  box-shadow: 0 12px 28px rgba(90, 23, 34, 0.08) !important;
+  -webkit-text-fill-color: var(--burgundy) !important;
+}
+
+html:not(.dark) #root #about .about-image-badge {
+  border-color: rgba(90, 23, 34, 0.18) !important;
+  background: var(--marigold) !important;
+  color: var(--burgundy) !important;
+}
+
+html:not(.dark) #root #about .about-image-frame {
+  border-color: var(--bone) !important;
+  box-shadow:
+    0 16px 36px rgba(90, 23, 34, 0.14),
+    0 0 0 1px rgba(242, 165, 46, 0.65) !important;
+}
+
+html:not(.dark) #root #about .about-image-frame::after {
+  background: linear-gradient(
+    135deg,
+    rgba(242, 165, 46, 0.42),
+    transparent 45%
+  ) !important;
+}
+
+html:not(.dark) #root #about .about-stat-card {
+  border-color: rgba(90, 23, 34, 0.14) !important;
+  background: #f7efe5 !important;
+  box-shadow: 0 8px 20px rgba(90, 23, 34, 0.07) !important;
+}
+
+html:not(.dark) #root #about .about-stat-card p:last-child {
+  color: #765c56 !important;
+}
+
+html:not(.dark) #root #about .about-stat-card .gradient-text {
+  color: var(--burgundy) !important;
+  -webkit-text-fill-color: var(--burgundy) !important;
+}
+
+html:not(.dark) #root #about .about-stat-icon {
+  border-color: rgba(90, 23, 34, 0.14) !important;
+  background: rgba(242, 165, 46, 0.2) !important;
+}
+
+html:not(.dark) #root .skill-section-panel {
+  border-color: rgba(90, 23, 34, 0.14) !important;
+  background: #f7efe5 !important;
+  box-shadow: 0 12px 28px rgba(90, 23, 34, 0.08) !important;
+}
+
+html:not(.dark) #root .skill-section-panel::before {
+  background: rgba(242, 165, 46, 0.18) !important;
+}
+
+html:not(.dark) #root .skill-section-dot {
+  background: var(--marigold) !important;
+  box-shadow: 0 0 0 5px rgba(242, 165, 46, 0.16) !important;
+}
+
+html:not(.dark) #root .skill-count {
+  background: rgba(242, 165, 46, 0.3) !important;
+  color: var(--burgundy) !important;
+}
+
+html:not(.dark) #root .skill-section-panel .skill-card,
+html:not(.dark) #root .skill-section-panel .skill-card:hover {
+  border-color: rgba(90, 23, 34, 0.12) !important;
+  background: #f0e6d9 !important;
+  box-shadow: 0 6px 16px rgba(90, 23, 34, 0.06) !important;
+}
+
+html:not(.dark) #root .skill-section-panel .skill-card > span,
+html:not(.dark) #root .skill-section-panel .skill-card:hover > span {
+  color: var(--burgundy) !important;
+}
+
+html:not(.dark) #root .skill-section-panel .skill-icon {
+  border-color: rgba(90, 23, 34, 0.14) !important;
+  background: rgba(242, 165, 46, 0.16) !important;
+}
+
+html:not(.dark) #root .project-category {
+  border-color: rgba(90, 23, 34, 0.14) !important;
+  background: rgba(242, 165, 46, 0.22) !important;
+  color: var(--burgundy) !important;
+  -webkit-text-fill-color: var(--burgundy) !important;
+}
+
+html:not(.dark) #root .project-card {
+  border-color: rgba(90, 23, 34, 0.14) !important;
+  background: #f7efe5 !important;
+  box-shadow: 0 12px 28px rgba(90, 23, 34, 0.08) !important;
+}
+
+html:not(.dark) #root .project-tech,
+html:not(.dark) #root .project-github-link {
+  border-color: rgba(90, 23, 34, 0.16) !important;
+  background: #f0e6d9 !important;
+  color: var(--burgundy) !important;
+}
+
+html:not(.dark) #root .experience-panel .experience-highlight {
+  border-color: rgba(90, 23, 34, 0.14) !important;
+  border-left-color: var(--marigold) !important;
+  background: #f7efe5 !important;
+}
+
+html:not(.dark) #root .experience-panel .experience-highlight::before {
+  border-color: var(--bone) !important;
+  background: var(--marigold) !important;
+  box-shadow: 0 0 0 4px rgba(242, 165, 46, 0.26) !important;
+}
+
+html:not(.dark) #root .experience-panel .experience-status,
+html:not(.dark) #root .experience-panel .experience-duration {
+  border-color: rgba(90, 23, 34, 0.14) !important;
+  background: rgba(242, 165, 46, 0.2) !important;
+  color: var(--burgundy) !important;
+}
+
+html:not(.dark) #root #experience .experience-content .text-primary {
+  color: var(--burgundy) !important;
+  -webkit-text-fill-color: var(--burgundy) !important;
+}
+
+html:not(.dark) #root .education-panel::before,
+html:not(.dark) #root .education-panel .education-grid .education-item::after {
+  background: rgba(242, 165, 46, 0.16) !important;
+}
+
+html:not(.dark) #root .education-panel .education-grid .education-item {
+  border-color: rgba(90, 23, 34, 0.14) !important;
+  background: #f7efe5 !important;
+  box-shadow: 0 8px 18px rgba(90, 23, 34, 0.06) !important;
+}
+
+html:not(.dark) #root .education-grid::before {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(90, 23, 34, 0.24),
+    transparent
+  ) !important;
+}
+
+html:not(.dark) #root .education-panel .education-degree-card::before {
+  background: linear-gradient(
+    90deg,
+    var(--burgundy),
+    var(--marigold)
+  ) !important;
+}
+
+html:not(.dark) #root .education-panel .education-dot {
+  border-color: var(--bone) !important;
+  background: var(--marigold) !important;
+  box-shadow: 0 0 0 4px rgba(242, 165, 46, 0.26) !important;
+}
+
+html:not(.dark) #root .education-panel .education-badge {
+  border-color: rgba(90, 23, 34, 0.14) !important;
+  background: rgba(242, 165, 46, 0.2) !important;
+  color: var(--burgundy) !important;
+}
+
+html:not(.dark) #root main .certificate-card {
+  border-color: rgba(90, 23, 34, 0.16) !important;
+  background: linear-gradient(145deg, #f0e6d9, #f7efe5) !important;
+  box-shadow: 0 12px 28px rgba(90, 23, 34, 0.1) !important;
+}
+
+html:not(.dark) #root .achievement-frame::before {
+  border-color: rgba(90, 23, 34, 0.16) !important;
+}
+
+html:not(.dark) #root .certificate-card-body h3 {
+  color: var(--burgundy) !important;
+  -webkit-text-fill-color: var(--burgundy) !important;
+}
+
+html:not(.dark) #root .certificate-card-body p {
+  color: #765c56 !important;
+  -webkit-text-fill-color: #765c56 !important;
+}
+
+html:not(.dark) #root .certificate-number {
+  border-color: rgba(240, 230, 217, 0.6) !important;
+  background: var(--burgundy) !important;
+  color: var(--bone) !important;
+}
+
+html:not(.dark) #root .contact-panel,
+html:not(.dark) #root .contact-form-panel {
+  border-color: rgba(90, 23, 34, 0.14) !important;
+  background: #f7efe5 !important;
+  box-shadow: 0 12px 28px rgba(90, 23, 34, 0.08) !important;
+}
+
+html:not(.dark) #root .contact-panel::after {
+  background: rgba(242, 165, 46, 0.16) !important;
+}
+
+html:not(.dark) #root .contact-info-icon,
+html:not(.dark) #root .contact-social {
+  border-color: rgba(90, 23, 34, 0.14) !important;
+  background: rgba(242, 165, 46, 0.18) !important;
+  color: var(--burgundy) !important;
+}
+
+html:not(.dark) #root .contact-panel a {
+  color: var(--burgundy) !important;
+}
+
+html:not(.dark) #root .contact-form-panel input,
+html:not(.dark) #root .contact-form-panel textarea {
+  border-color: rgba(90, 23, 34, 0.18) !important;
+  background: #f0e6d9 !important;
+  color: var(--burgundy) !important;
+  -webkit-text-fill-color: var(--burgundy) !important;
+}
+
+html:not(.dark) #root .contact-form-panel input::placeholder,
+html:not(.dark) #root .contact-form-panel textarea::placeholder {
+  color: #856e67 !important;
+  -webkit-text-fill-color: #856e67 !important;
+}
+
+html:not(.dark) #root .contact-form-panel input:focus,
+html:not(.dark) #root .contact-form-panel textarea:focus {
+  border-color: var(--marigold) !important;
+  box-shadow: 0 0 0 3px rgba(242, 165, 46, 0.22) !important;
+}
+
+html:not(.dark) #root .portfolio-visit-count {
+  border-color: rgba(90, 23, 34, 0.16) !important;
+  background: var(--bone) !important;
+  color: var(--burgundy) !important;
+}
+
+html:not(.dark) #root .chatbot-greeting {
+  border-color: rgba(90, 23, 34, 0.16) !important;
+  background: #f7efe5 !important;
+  color: var(--burgundy) !important;
+}
+
+html:not(.dark) #root .chatbot-greeting > span:first-child {
+  border-color: rgba(90, 23, 34, 0.16) !important;
+  background: #f7efe5 !important;
+}
+
+html:not(.dark) #root .chatbot-greeting .relative.flex > span:first-child {
+  background: rgba(242, 165, 46, 0.22) !important;
+  color: var(--burgundy) !important;
+}
+
+html:not(.dark) #root .chatbot-certificate-modal {
+  border-color: rgba(90, 23, 34, 0.2) !important;
+  background: #42141e !important;
+}
+
+html:not(.dark) #root .chatbot-certificate-modal p {
+  color: var(--bone) !important;
+}
+
+html:not(.dark) #root nav button.bg-white\/10 {
+  background: rgba(242, 165, 46, 0.2) !important;
+  color: var(--burgundy) !important;
+}
+
+html:not(.dark) #root section[id] .gradient-text,
+html:not(.dark) .certificate-modal #certificate-modal-title {
+  background: none !important;
+  color: var(--burgundy) !important;
+  -webkit-text-fill-color: var(--burgundy) !important;
+}
+
+html.dark #root #about .about-copy,
+html.dark #root #about .about-stat-card,
+html.dark #root .skill-section-panel,
+html.dark #root .skill-section-panel .skill-card,
+html.dark #root .project-card,
+html.dark #root .experience-panel .experience-highlight,
+html.dark #root .education-panel .education-grid .education-item,
+html.dark #root main .certificate-card,
+html.dark #root .contact-panel,
+html.dark #root .contact-form-panel {
+  border-color: rgba(240, 230, 217, 0.16) !important;
+  background: #42141e !important;
+  color: var(--bone) !important;
+}
+
+html.dark #root .about-image-badge,
+html.dark #root .skill-count,
+html.dark #root .about-stat-icon,
+html.dark #root .skill-icon,
+html.dark #root .experience-status,
+html.dark #root .experience-duration,
+html.dark #root .education-badge,
+html.dark #root .contact-info-icon,
+html.dark #root .contact-social {
+  border-color: rgba(242, 165, 46, 0.28) !important;
+  background: rgba(242, 165, 46, 0.18) !important;
+  color: var(--bone) !important;
+}
+
+html.dark #root .about-stat-card p:last-child,
+html.dark #root .skill-section-description,
+html.dark #root .certificate-card-body p {
+  color: #d8c3b4 !important;
+  -webkit-text-fill-color: #d8c3b4 !important;
+}
+
+html.dark #root .skill-section-panel::before,
+html.dark #root .education-panel::before,
+html.dark #root .education-panel .education-grid .education-item::after,
+html.dark #root .contact-panel::after {
+  background: rgba(242, 165, 46, 0.14) !important;
+}
+
+html.dark #root .skill-section-dot,
+html.dark #root .education-panel .education-dot {
+  border-color: #42141e !important;
+  background: var(--marigold) !important;
+  box-shadow: 0 0 0 4px rgba(242, 165, 46, 0.24) !important;
+}
+
+html.dark #root .project-category {
+  border-color: rgba(242, 165, 46, 0.28) !important;
+  background: rgba(242, 165, 46, 0.18) !important;
+  color: var(--bone) !important;
+  -webkit-text-fill-color: var(--bone) !important;
+}
+
+html.dark #root .experience-panel .experience-highlight::before {
+  border-color: #42141e !important;
+  background: var(--marigold) !important;
+  box-shadow: 0 0 0 4px rgba(242, 165, 46, 0.24) !important;
+}
+
+html.dark #root .contact-form-panel input,
+html.dark #root .contact-form-panel textarea {
+  border-color: rgba(240, 230, 217, 0.2) !important;
+  background: #351018 !important;
+  color: var(--bone) !important;
+  -webkit-text-fill-color: var(--bone) !important;
+}
+
+html.dark #root .portfolio-visit-count,
+html.dark #root .chatbot-greeting,
+html.dark #root .chatbot-greeting > span:first-child {
+  border-color: rgba(240, 230, 217, 0.18) !important;
+  background: #42141e !important;
+  color: var(--bone) !important;
+}
+
+html.dark #root .chatbot-greeting .relative.flex > span:first-child {
+  background: rgba(242, 165, 46, 0.18) !important;
+  color: var(--bone) !important;
+}
+
+html.dark #root .chatbot-certificate-modal {
+  border-color: rgba(240, 230, 217, 0.18) !important;
+  background: #42141e !important;
+}
+
+html.dark #root nav button.bg-white\/10 {
+  background: rgba(242, 165, 46, 0.2) !important;
+  color: var(--bone) !important;
+}
+
+html:not(.dark) #root footer.portfolio-footer {
+  border-top-color: rgba(90, 23, 34, 0.16) !important;
+  background: var(--bone) !important;
+  color: var(--burgundy) !important;
+}
+
+html:not(.dark) #root footer .footer-main {
+  min-height: 5.5rem;
+  padding: 1.25rem 1.5rem;
+  border-color: rgba(90, 23, 34, 0.14) !important;
+  background: #f7efe5 !important;
+  box-shadow: 0 10px 24px rgba(90, 23, 34, 0.08) !important;
+}
+
+html:not(.dark) #root footer .footer-brand,
+html:not(.dark) #root footer .footer-copy,
+html:not(.dark) #root footer .footer-link {
+  color: var(--burgundy) !important;
+  -webkit-text-fill-color: var(--burgundy) !important;
+}
+
+html:not(.dark) #root footer .footer-brand {
+  font-size: 0.9rem;
+}
+
+html:not(.dark) #root footer .footer-brand strong {
+  color: var(--burgundy) !important;
+  -webkit-text-fill-color: var(--burgundy) !important;
+}
+
+html:not(.dark) #root footer .footer-brand-mark {
+  background: linear-gradient(135deg, var(--burgundy), #762431) !important;
+  color: var(--bone) !important;
+  box-shadow: 0 7px 14px rgba(90, 23, 34, 0.2) !important;
+}
+
+html:not(.dark) #root footer .footer-brand .text-secondary {
+  color: var(--burgundy) !important;
+  -webkit-text-fill-color: var(--burgundy) !important;
+}
+
+html:not(.dark) #root footer .footer-link {
+  font-size: 0.84rem;
+}
+
+html:not(.dark) #root footer .footer-link:hover {
+  border-color: rgba(90, 23, 34, 0.16) !important;
+  background: rgba(242, 165, 46, 0.24) !important;
+  color: var(--burgundy) !important;
+  -webkit-text-fill-color: var(--burgundy) !important;
+}
+
+html:not(.dark) #root footer .footer-copy {
+  font-size: 0.78rem;
+}
+
+html.dark #root footer .footer-main {
+  border-color: rgba(240, 230, 217, 0.16) !important;
+  background: #42141e !important;
+}
+
+html.dark #root footer .footer-brand,
+html.dark #root footer .footer-brand strong,
+html.dark #root footer .footer-copy,
+html.dark #root footer .footer-link {
+  color: var(--bone) !important;
+  -webkit-text-fill-color: var(--bone) !important;
+}
+
+html.dark #root footer .footer-brand-mark {
+  border-color: rgba(242, 165, 46, 0.25);
+  background: var(--marigold) !important;
+  color: var(--burgundy) !important;
+}
+
+html.dark #root footer .footer-link:hover {
+  border-color: rgba(242, 165, 46, 0.28) !important;
+  background: rgba(242, 165, 46, 0.18) !important;
+  color: var(--bone) !important;
 }

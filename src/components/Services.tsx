@@ -43,8 +43,8 @@ const Services = () => {
           >
             <defs>
               <linearGradient id="service-connector" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stopColor="#818cf8" stopOpacity="0.7" />
-                <stop offset="100%" stopColor="#38bdf8" stopOpacity="0.45" />
+                <stop offset="0%" stopColor="#5a1722" stopOpacity="0.7" />
+                <stop offset="100%" stopColor="#f2a52e" stopOpacity="0.8" />
               </linearGradient>
             </defs>
             <g fill="none" stroke="url(#service-connector)" strokeWidth="2">
@@ -61,7 +61,7 @@ const Services = () => {
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 mx-auto flex h-48 w-48 flex-col items-center justify-center rounded-full border-2 border-primary/50 bg-gradient-to-br from-slate-900 to-indigo-950 shadow-[0_0_45px_rgba(99,102,241,0.2)] lg:mx-0"
+            className="services-hub relative z-10 mx-auto flex h-48 w-48 flex-col items-center justify-center rounded-full border-2 border-primary/50 bg-gradient-to-br from-slate-900 to-indigo-950 shadow-[0_0_45px_rgba(99,102,241,0.2)] lg:mx-0"
           >
             <span
               className="services-hub-pulse absolute inset-0 z-0 rounded-full border-2 border-emerald-600/60"
@@ -98,7 +98,7 @@ const Services = () => {
                     ease: [0.22, 1, 0.36, 1],
                   }}
                   whileHover={{ x: 4 }}
-                  className="group relative flex h-[76px] w-full min-w-0 items-center gap-4 rounded-xl border border-white/10 bg-slate-900/50 px-4 py-3 shadow-lg shadow-black/10 backdrop-blur transition-colors hover:border-emerald-400/80 hover:bg-slate-900/70"
+                  className="services-node-card group relative flex h-[76px] w-full min-w-0 items-center gap-4 rounded-xl border border-white/10 bg-slate-900/50 px-4 py-3 shadow-lg shadow-black/10 backdrop-blur transition-colors hover:border-emerald-400/80 hover:bg-slate-900/70"
                 >
                   <span className="absolute inset-y-3 left-0 w-1 rounded-r-full bg-gradient-to-b from-primary to-secondary opacity-70" />
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary transition-colors group-hover:bg-primary/20">

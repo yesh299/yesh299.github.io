@@ -274,6 +274,7 @@ const Chatbot = () => {
     null,
   );
   const [greeting, setGreeting] = useState<Greeting>(null);
+  const [isFooterVisible, setIsFooterVisible] = useState(false);
   const chatbotRef = useRef<HTMLDivElement>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const hasTrackedVisit = useRef(false);
@@ -281,6 +282,18 @@ const Chatbot = () => {
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages]);
+
+  useEffect(() => {
+    const footer = document.querySelector("footer");
+    if (!footer) return;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      setIsFooterVisible(entry.isIntersecting);
+    });
+    observer.observe(footer);
+
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const countVisit = !hasTrackedVisit.current;
@@ -445,15 +458,15 @@ const Chatbot = () => {
             className="chatbot-shell mb-3 ml-auto flex h-[min(400px,calc(100svh-8rem))] w-full max-w-[270px] flex-col overflow-hidden rounded-[1.35rem] border border-rose-100 bg-white/95 shadow-2xl shadow-red-950/20 backdrop-blur-xl sm:h-[370px] sm:w-[270px]"
             aria-label="Portfolio assistant"
           >
-            <header className="chatbot-header flex items-center justify-between border-b border-white/10 bg-gradient-to-r from-rose-500/25 via-red-500/15 to-orange-400/10 px-4 py-3">
-              <div className="flex items-center gap-3">
+            <header className="chatbot-header flex items-center justify-between border-b border-white/10 bg-gradient-to-r from-rose-500/25 via-red-500/15 to-orange-400/10 px-3 py-3">
+              <div className="flex min-w-0 items-center gap-3">
                 <div className="chatbot-brand-icon relative flex h-8 w-8 items-center justify-center rounded-full bg-white text-rose-700 shadow-md">
                   <MdSmartToy className="h-3.5 w-3.5" />
                   <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-[#151b30] bg-emerald-400" />
                 </div>
-                <div>
-                  <h2 className="text-sm font-bold tracking-tight text-white">Yesh’s Assistant</h2>
-                  <p className="hidden text-[10px] text-rose-700/80 min-[360px]:block">
+                <div className="min-w-0">
+                  <h2 className="text-[15px] font-bold leading-5 tracking-tight text-white">Yesh’s Assistant</h2>
+                  <p className="mt-0.5 hidden text-[11px] font-medium leading-[1.25] text-white/85 min-[360px]:block">
                     Ask me anything about Yesh
                   </p>
                 </div>
@@ -462,7 +475,7 @@ const Chatbot = () => {
                 <button
                   type="button"
                   onClick={resetChat}
-                  className="rounded-lg p-2 text-white/80 transition-colors hover:bg-white/15 hover:text-white"
+                  className="rounded-lg p-1.5 text-white/80 transition-colors hover:bg-white/15 hover:text-white"
                   aria-label="Reset chat"
                   title="Reset chat"
                 >
@@ -471,7 +484,7 @@ const Chatbot = () => {
                 <button
                   type="button"
                   onClick={closeChat}
-                  className="rounded-lg p-2 text-white/80 transition-colors hover:bg-white/15 hover:text-white"
+                  className="rounded-lg p-1.5 text-white/80 transition-colors hover:bg-white/15 hover:text-white"
                   aria-label="Close chat"
                 >
                   <HiX className="h-5 w-5" />
@@ -631,7 +644,7 @@ const Chatbot = () => {
             aria-label={`${selectedCertificate.label} preview`}
           >
             <motion.div
-              className="relative max-h-[90svh] w-full max-w-3xl overflow-hidden rounded-2xl border border-white/15 bg-[#10172b] p-1.5 shadow-2xl sm:max-h-[85vh] sm:p-2"
+              className="chatbot-certificate-modal relative max-h-[90svh] w-full max-w-3xl overflow-hidden rounded-2xl border border-white/15 bg-[#10172b] p-1.5 shadow-2xl sm:max-h-[85vh] sm:p-2"
               initial={{ scale: 0.94, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.94, opacity: 0 }}
@@ -664,7 +677,7 @@ const Chatbot = () => {
       </AnimatePresence>
 
       <AnimatePresence>
-        {!isOpen && greeting && (
+        {!isOpen && greeting && !isFooterVisible && (
           <motion.div
             initial={{ opacity: 0, y: 8, scale: 0.9 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -688,7 +701,7 @@ const Chatbot = () => {
       </AnimatePresence>
 
       <div
-        className="fixed bottom-4 left-3 z-[9998] flex h-10 items-center gap-2 rounded-full border border-rose-200 bg-white/95 px-3.5 text-xs font-semibold text-rose-800 shadow-md shadow-rose-950/10 backdrop-blur sm:bottom-6 sm:left-6"
+        className="portfolio-visit-count fixed bottom-4 left-3 z-[9998] flex h-10 items-center gap-2 rounded-full border border-rose-200 bg-white/95 px-3.5 text-xs font-semibold text-rose-800 shadow-md shadow-rose-950/10 backdrop-blur sm:bottom-6 sm:left-6"
         aria-label={`Portfolio users: ${visitCount}`}
         title="Portfolio users"
         role="status"
